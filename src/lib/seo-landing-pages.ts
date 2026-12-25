@@ -1,5 +1,14 @@
+import { serviceLandingPages } from "./seo-landing-pages-services.ts";
+import { trainingLandingPages } from "./seo-landing-pages-formations.ts";
+
 export type SeoLandingPage = {
   slug: string;
+  /** Expertise du catalogue qui fournit l'illustration et la fiche complète. */
+  serviceId: string;
+  /** Pages voisines proposées au visiteur (maillage interne). */
+  related: string[];
+  /** Contenu de fond affiché sur la page. */
+  guide?: { title: string; paragraphs: string[] }[];
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -18,9 +27,27 @@ export type SeoLandingPage = {
   keywords: string[];
 };
 
-export const seoLandingPages: SeoLandingPage[] = [
+const coreLandingPages: SeoLandingPage[] = [
   {
     slug: "creation-site-web-bamako",
+    serviceId: "sites-web",
+    related: ["site-e-commerce-mali", "communication-digitale-bamako", "application-mobile-mali"],
+    guide: [
+      {
+        title: "Combien coûte un site web au Mali ?",
+        paragraphs: [
+          "Le prix dépend du nombre de pages, des textes et photos à produire, des langues et des fonctions : formulaire, catalogue, espace client. S’ajoutent chaque année le nom de domaine, l’hébergement et la maintenance éventuelle.",
+          "Un devis sérieux sépare toujours la création et les frais récurrents. Méfiez-vous d’un tarif unique annoncé sans question sur votre activité.",
+        ],
+      },
+      {
+        title: "Être trouvé sur Google à Bamako",
+        paragraphs: [
+          "Un site n’apparaît pas en tête le jour de sa mise en ligne. Il lui faut des pages claires, une par service, un chargement rapide sur téléphone, une fiche d’établissement Google complète et des avis de vrais clients.",
+          "Nous préparons la partie technique et la structure des pages. Les contenus réguliers et les avis font ensuite la différence.",
+        ],
+      },
+    ],
     title: "Création de sites web à Bamako",
     metaTitle: "Création de sites web à Bamako et au Mali",
     metaDescription:
@@ -73,6 +100,22 @@ export const seoLandingPages: SeoLandingPage[] = [
   },
   {
     slug: "developpement-application-mali",
+    serviceId: "applications",
+    related: ["application-mobile-mali", "erp-pme-mali", "formation-developpement-web-mobile-bamako"],
+    guide: [
+      {
+        title: "Application web ou logiciel prêt à l’emploi ?",
+        paragraphs: [
+          "Un logiciel existant convient lorsque votre besoin est courant et que vous acceptez sa façon de travailler. Une application sur mesure se justifie quand vos règles sont particulières ou quand plusieurs outils mal reliés vous font perdre du temps.",
+        ],
+      },
+      {
+        title: "Une première version, puis des preuves",
+        paragraphs: [
+          "Nous recommandons de livrer d’abord le parcours qui vous coûte le plus de temps aujourd’hui, de l’utiliser quelques semaines, puis de décider de la suite à partir de ce que les équipes en disent. Le budget va ainsi aux fonctions réellement utilisées.",
+        ],
+      },
+    ],
     title: "Développement d’applications au Mali",
     metaTitle: "Développement d’applications web et mobiles au Mali",
     metaDescription:
@@ -125,6 +168,17 @@ export const seoLandingPages: SeoLandingPage[] = [
   },
   {
     slug: "lms-erp-ecoles-mali",
+    serviceId: "plateformes",
+    related: ["erp-pme-mali", "dashboard-data-mali", "conseil-audit-digital-mali"],
+    guide: [
+      {
+        title: "NEURALIS Campus, notre logiciel pour les universités",
+        paragraphs: [
+          "Pour l’enseignement supérieur, NEURALIS a développé son propre logiciel : NEURALIS Campus. Il réunit scolarité, caisse, notes, délibérations et cours en ligne autour d’un seul dossier étudiant.",
+          "Les écoles et centres de formation dont les besoins sont différents peuvent demander une configuration ou un développement adapté.",
+        ],
+      },
+    ],
     title: "LMS et ERP pour écoles au Mali",
     metaTitle: "LMS et ERP pour écoles et centres de formation au Mali",
     metaDescription:
@@ -177,6 +231,22 @@ export const seoLandingPages: SeoLandingPage[] = [
   },
   {
     slug: "erp-pme-mali",
+    serviceId: "plateformes",
+    related: ["dashboard-data-mali", "developpement-application-mali", "conseil-audit-digital-mali"],
+    guide: [
+      {
+        title: "Excel ou ERP : quand changer ?",
+        paragraphs: [
+          "Un tableur suffit tant qu’une seule personne le met à jour. Dès que plusieurs collègues modifient les stocks, les factures ou les clients, les versions se croisent et les chiffres divergent. C’est le bon moment pour réunir ces données dans un outil commun.",
+        ],
+      },
+      {
+        title: "Commencer par le module qui rapporte",
+        paragraphs: [
+          "Pour un commerce, c’est souvent le stock. Pour une société de services, la facturation et les relances. Un premier module bien adopté prépare le terrain pour les suivants, et la formation des équipes reste légère.",
+        ],
+      },
+    ],
     title: "ERP pour PME au Mali",
     metaTitle: "ERP et outils de gestion pour PME au Mali",
     metaDescription:
@@ -223,6 +293,22 @@ export const seoLandingPages: SeoLandingPage[] = [
   },
   {
     slug: "dashboard-data-mali",
+    serviceId: "data",
+    related: ["formation-data-bureautique-bamako", "agent-ia-mali", "erp-pme-mali"],
+    guide: [
+      {
+        title: "Un bon tableau de bord répond à une question",
+        paragraphs: [
+          "Combien avons-nous vendu cette semaine ? Qui n’a pas encore payé ? Quel produit s’essouffle ? Nous partons de vos trois ou quatre questions les plus fréquentes, puis nous cherchons les données qui permettent d’y répondre.",
+        ],
+      },
+      {
+        title: "Des chiffres auxquels on peut se fier",
+        paragraphs: [
+          "Avant de tracer un graphique, il faut s’entendre sur les définitions : une vente compte-t-elle à la commande ou au paiement ? Ces règles sont écrites et affichées avec le tableau de bord, pour que chacun lise la même chose.",
+        ],
+      },
+    ],
     title: "Tableaux de bord et data au Mali",
     metaTitle: "Tableaux de bord, data et Business Intelligence au Mali",
     metaDescription:
@@ -269,6 +355,22 @@ export const seoLandingPages: SeoLandingPage[] = [
   },
   {
     slug: "chatbot-ia-mali",
+    serviceId: "ia",
+    related: ["agent-ia-mali", "formation-intelligence-artificielle-bamako", "dashboard-data-mali"],
+    guide: [
+      {
+        title: "Sur le site ou sur WhatsApp ?",
+        paragraphs: [
+          "Un chatbot placé sur votre site aide les visiteurs qui comparent. Un assistant relié à WhatsApp répond là où vos clients écrivent déjà, mais dépend des conditions du service et demande un numéro dédié. Le choix se fait selon l’endroit où arrivent vos questions.",
+        ],
+      },
+      {
+        title: "Préparer les réponses avant la technologie",
+        paragraphs: [
+          "Rassemblez les vingt questions que l’on vous pose le plus et vos réponses officielles. Ce document fait la qualité du chatbot, plus que le modèle d’IA utilisé.",
+        ],
+      },
+    ],
     title: "Chatbot IA au Mali",
     metaTitle: "Chatbots IA et automatisation pour entreprises au Mali",
     metaDescription:
@@ -315,6 +417,17 @@ export const seoLandingPages: SeoLandingPage[] = [
   },
   {
     slug: "agence-digitale-mali",
+    serviceId: "communication",
+    related: ["entreprise-informatique-mali", "creation-site-web-bamako", "communication-digitale-bamako"],
+    guide: [
+      {
+        title: "Un seul interlocuteur, du site web à l’IA",
+        paragraphs: [
+          "Site, application, tableau de bord, formation : ces projets se nourrissent les uns des autres. Travailler avec une même équipe évite de réexpliquer votre activité et garde une cohérence entre vos outils.",
+          "NEURALIS développe aussi ses propres logiciels, dont NEURALIS Campus pour les universités. Cette expérience d’éditeur profite aux projets sur mesure.",
+        ],
+      },
+    ],
     title: "Agence digitale au Mali",
     metaTitle: "Agence digitale à Bamako, Mali",
     metaDescription:
@@ -366,6 +479,8 @@ export const seoLandingPages: SeoLandingPage[] = [
     ],
   },
 ];
+
+export const seoLandingPages: SeoLandingPage[] = [...coreLandingPages, ...serviceLandingPages, ...trainingLandingPages];
 
 export const seoLandingSlugs = seoLandingPages.map((page) => page.slug);
 

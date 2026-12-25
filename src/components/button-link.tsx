@@ -16,7 +16,7 @@ export function ButtonLink({ href, children, variant = "primary", whatsapp = fal
     secondary:
       "border border-[#0f172a] bg-white text-[#0f172a] hover:border-cyan-700 hover:bg-cyan-50",
     ghost:
-      "border border-slate-300 bg-white text-slate-800 hover:border-cyan-700 hover:bg-cyan-50",
+      "site-button-ghost border",
     light:
       "border border-cyan-200 bg-cyan-50 text-cyan-800 hover:border-cyan-700 hover:bg-cyan-100",
   };

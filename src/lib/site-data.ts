@@ -29,6 +29,7 @@ export const navItems = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Campus", href: "/neuralis-campus" },
   { label: "Offres", href: "/offres" },
   { label: "Projets", href: "/projets" },
   { label: "Portfolio", href: "/portfolio" },

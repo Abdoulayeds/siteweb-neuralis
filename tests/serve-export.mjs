@@ -18,6 +18,7 @@ createServer(async (request, response) => {
         return;
       } catch { /* Try the next static export filename. */ }
     }
-    response.writeHead(404).end("Not found");
+    // Like Render, unknown addresses receive the exported 404 page.
+    response.writeHead(404, { "Content-Type": types[".html"] }).end(await readFile(resolve(root, "404.html")));
   } catch { response.writeHead(400).end("Bad request"); }
 }).listen(4180, "127.0.0.1", () => console.log("Static QA server ready on port 4180"));

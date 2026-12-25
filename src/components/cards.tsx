@@ -26,7 +26,7 @@ export function ServiceCard({ title, description, icon: Icon, href, items = [], 
       <h3 className={dark ? "mt-6 text-xl font-semibold text-white" : "mt-6 text-xl font-semibold text-slate-950"}>
         {title}
       </h3>
-      <p className={dark ? "mt-3 text-sm leading-7 text-slate-300" : "mt-3 text-sm leading-7 text-slate-600"}>
+      <p className={dark ? "mt-3 text-sm leading-7 text-slate-300" : "mt-3 text-base leading-7 text-slate-600"}>
         {description}
       </p>
       {items.length ? (
@@ -73,7 +73,7 @@ export function OfferCard({ title, audience, result, includes, icon: Icon, featu
       <h3 className={featured ? "mt-6 text-2xl font-semibold text-white" : "mt-6 text-2xl font-semibold text-slate-950"}>
         {title}
       </h3>
-      <p className={featured ? "mt-3 text-sm leading-7 text-slate-300" : "mt-3 text-sm leading-7 text-slate-600"}>
+      <p className={featured ? "mt-3 text-sm leading-7 text-slate-300" : "mt-3 text-base leading-7 text-slate-600"}>
         {audience}
       </p>
       <p className={featured ? "mt-5 rounded-2xl bg-white/10 p-4 text-sm font-medium leading-7 text-cyan-50" : "mt-5 rounded-2xl bg-cyan-50 p-4 text-sm font-medium leading-7 text-cyan-900"}>

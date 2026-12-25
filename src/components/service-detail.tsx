@@ -21,7 +21,7 @@ export function ServiceDetail({ service, standalone = false }: { service: Servic
           <div key={benefit.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-100 text-xs font-bold text-cyan-800">0{index + 1}</span>
             <h3 className="mt-3 text-lg font-semibold text-[#0F172A]">{benefit.title}</h3>
-            <p className="mt-2 text-sm leading-7 text-slate-600">{benefit.description}</p>
+            <p className="mt-2 text-base leading-7 text-slate-600">{benefit.description}</p>
           </div>
         ))}
       </div>

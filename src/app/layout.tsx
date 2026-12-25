@@ -1,38 +1,42 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ContactRail } from "@/components/contact-rail";
 import { NeuralBackground } from "@/components/neural-background";
+import { CardSpotlight } from "@/components/card-spotlight";
 import { NavigationEffects } from "@/components/navigation-effects";
 import { businessInfo } from "@/lib/business-info";
+import { campus } from "@/lib/campus";
+import { SHARE_IMAGE } from "@/lib/page-metadata";
+import { seoLandingPages } from "@/lib/seo-landing-pages";
 import "./globals.css";
+
+const figtree = localFont({ src: "./fonts/figtree.woff2", weight: "300 900", display: "swap", variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   applicationName: "NEURALIS",
   title: {
-    default: "NEURALIS — Agence web et solutions digitales à Bamako, Mali",
+    default: "Entreprise digitale au Mali : sites web, applications, IA | NEURALIS",
     template: "%s | NEURALIS",
   },
   description:
-    "Sites web, applications, plateformes métiers, data et IA : NEURALIS accompagne les entreprises et organisations au Mali, du cadrage à la prise en main.",
+    "NEURALIS, entreprise digitale à Bamako : création de sites web, applications mobiles, logiciels, data, agents IA et formation au Mali. Parlons de votre projet.",
   keywords: [
     "NEURALIS",
     "NEURALIS Mali",
-    "transformation digitale Mali",
-    "agence digitale Mali",
+    "entreprise digitale Mali",
+    "meilleure entreprise informatique Mali",
     "agence web Bamako",
-    "site web Bamako",
-    "creation site web Mali",
-    "application web Mali",
-    "developpement web Bamako",
-    "LMS Mali",
-    "ERP Mali",
+    "création site web Mali",
+    "application mobile Mali",
+    "application web Bamako",
     "dashboard Mali",
+    "entreprise data Mali",
+    "agent IA Mali",
     "intelligence artificielle Mali",
-    "formation digitale Bamako",
-    "concepteur de sites web Bamako",
-    "chatbot IA Mali",
-    "dashboard entreprise Mali",
+    "formation informatique Bamako",
+    "logiciel gestion université Mali",
   ],
   metadataBase: new URL(businessInfo.siteUrl),
   authors: [{ name: "NEURALIS", url: businessInfo.siteUrl }],
@@ -66,26 +70,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NEURALIS - Solutions digitales professionnelles au Mali",
     description:
-      "Sites web, applications, plateformes metiers, communication digitale, data, IA et formation pour les organisations au Mali.",
+      "Sites web, applications, plateformes métiers, communication digitale, data, IA et formation pour les organisations au Mali.",
     url: businessInfo.siteUrl,
     siteName: "NEURALIS",
     locale: "fr_ML",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "NEURALIS, partenaire digital des entreprises au Mali",
-      },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "NEURALIS - Solutions digitales professionnelles au Mali",
     description:
-      "Creation de sites web, applications, LMS, ERP, data, IA et formation pour les organisations au Mali.",
-    images: ["/opengraph-image"],
+      "Création de sites web, applications, LMS, ERP, data, IA et formation pour les organisations au Mali.",
+    images: [SHARE_IMAGE.url],
   },
   other: {
     "geo.region": "ML-BKO",
@@ -108,7 +105,7 @@ const jsonLd = {
   telephone: businessInfo.phoneInternational,
   priceRange: "$$",
   description:
-    "NEURALIS accompagne les entreprises, ecoles, PME et organisations au Mali dans la creation de sites web, applications, plateformes metiers, data, IA, automatisation et formation.",
+    "NEURALIS est une entreprise digitale basée à Bamako. Elle accompagne les entreprises, écoles et organisations au Mali : sites web, applications web et mobiles, plateformes métiers, data, agents IA, automatisation et formation. Elle édite NEURALIS Campus, un logiciel de gestion pour les universités.",
   address: {
     "@type": "PostalAddress",
     addressLocality: businessInfo.city,
@@ -119,33 +116,31 @@ const jsonLd = {
     { "@type": "City", name: "Bamako" },
   ],
   knowsAbout: [
-    "Creation de sites web",
-    "Developpement web et mobile",
-    "LMS",
-    "ERP",
-    "Data",
-    "Business Intelligence",
+    "Création de sites web",
+    "Site e-commerce",
+    "Développement d’applications web",
+    "Développement d’applications mobiles",
+    "Plateformes LMS et ERP",
+    "Tableaux de bord et Business Intelligence",
+    "Analyse de données",
     "Intelligence artificielle",
+    "Agents IA et chatbots",
     "Automatisation",
-    "Formation digitale",
+    "Communication digitale",
+    "Formation en développement, data et IA",
+    "Conseil et audit digital",
   ],
+  owns: { "@type": "Product", name: campus.name, url: campus.url, description: campus.metaDescription },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services digitaux NEURALIS",
-    itemListElement: [
-      "Creation de sites web a Bamako",
-      "Developpement d'applications web et mobiles au Mali",
-      "LMS et ERP pour ecoles",
-      "ERP et outils de gestion PME",
-      "Dashboards, data et reporting",
-      "Chatbots IA et automatisation",
-      "Formation et conseil digital",
-    ].map((name) => ({
+    itemListElement: seoLandingPages.map((page) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        name,
-        areaServed: businessInfo.country,
+        "@id": `${businessInfo.siteUrl}/${page.slug}#service`,
+        name: page.title,
+        url: `${businessInfo.siteUrl}/${page.slug}`,
       },
     })),
   },
@@ -165,7 +160,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className="scroll-smooth">
+    <html lang="fr" className={`scroll-smooth ${figtree.variable}`}>
       <body id="top" className="theme-dark">
         <a href="#contenu" className="skip-link">
           Aller au contenu
@@ -178,6 +173,7 @@ export default function RootLayout({
         />
         <Header />
         <NavigationEffects />
+        <CardSpotlight />
         <main id="contenu">{children}</main>
         <ContactRail />
         <Footer />
