@@ -25,14 +25,14 @@ test("publishes complete share, indexing, and web-app metadata", async () => {
   const [layout, manifest, openGraphImage, sitemap] = await Promise.all([
     read("src/app/layout.tsx"),
     read("src/app/manifest.ts"),
-    read("src/app/opengraph-image.tsx"),
+    read("src/app/partage-neuralis.png/route.tsx"),
     read("src/app/sitemap.ts"),
   ]);
 
   assert.match(layout, /robots:\s*\{/);
   assert.match(layout, /formatDetection:\s*\{/);
-  assert.match(layout, /\/opengraph-image/);
-  assert.doesNotMatch(layout, /opengraph-image\.png/);
+  // Le nom de fichier porte son extension : l'hébergeur statique en déduit le type image/png.
+  assert.match(layout, /SHARE_IMAGE/);
   assert.match(layout, /applicationName:\s*"NEURALIS"/);
   assert.match(manifest, /theme_color/);
   assert.match(manifest, /display:\s*"standalone"/);

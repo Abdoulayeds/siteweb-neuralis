@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ButtonLink } from "./button-link";
 import styles from "./page-hero.module.css";
 import { PauseWhenOffscreen } from "./pause-when-offscreen";
@@ -10,6 +11,7 @@ type PageHeroProps = {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  breadcrumbs?: ReactNode;
 };
 
 const nodes = [
@@ -62,13 +64,15 @@ export function PageHero({
   primaryHref = "/contact",
   secondaryLabel,
   secondaryHref,
+  breadcrumbs,
 }: PageHeroProps) {
   return (
     <section className="page-hero relative isolate overflow-hidden text-white">
       <NeuralConstellation />
       <div className="studio-container">
-        <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-5"><p className="studio-kicker">{eyebrow}</p><span className="page-hero-index">NEURALIS / BAMAKO</span></div>
-        <div>
+        <div className="page-hero-top">{breadcrumbs ?? <p className="studio-kicker">{eyebrow}</p>}<span className="page-hero-index">NEURALIS / BAMAKO</span></div>
+        <div className="page-hero-body">
+          {breadcrumbs ? <p className="studio-kicker mb-4">{eyebrow}</p> : null}
           <h1 className="page-hero-title">
             {title}
           </h1>

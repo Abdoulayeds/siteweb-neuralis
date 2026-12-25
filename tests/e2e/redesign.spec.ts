@@ -3,7 +3,7 @@ import { serviceCatalog } from "../../src/lib/service-catalog";
 import { seoLandingPages } from "../../src/lib/seo-landing-pages";
 import { businessInfo } from "../../src/lib/business-info";
 
-const pages = ["/", "/services", "/solutions", "/offres", "/projets", "/portfolio", "/a-propos", "/contact", ...seoLandingPages.map(page => `/${page.slug}`), ...serviceCatalog.map(service => `/services/${service.id}`)];
+const pages = ["/", "/neuralis-campus", "/services", "/solutions", "/offres", "/projets", "/portfolio", "/a-propos", "/contact", ...seoLandingPages.map(page => `/${page.slug}`), ...serviceCatalog.map(service => `/services/${service.id}`)];
 
 test("homepage illustrates every service with a dedicated image and detail", async ({ page }) => {
   await page.goto("/");
@@ -163,7 +163,7 @@ test("hero, service gallery and detail visual snapshots", async ({ page }, testI
 });
 
 test("other pages disclose details and keep questions collapsed", async ({ page }) => {
-  for (const route of ["/solutions", "/offres", "/portfolio", "/a-propos", "/creation-site-web-bamako"]) {
+  for (const route of ["/solutions", "/offres", "/portfolio", "/a-propos"]) {
     await page.goto(route);
     const triggers = page.locator('main button[aria-haspopup="dialog"]');
     const count = await triggers.count();

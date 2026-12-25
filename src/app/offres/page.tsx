@@ -18,7 +18,7 @@ export default function OffresPage() {
   return <>
     <PageHero eyebrow="Offres NEURALIS" title="Le bon point de départ pour votre prochain cap." description="Cinq formats pour rendre votre projet plus facile à cadrer. Un périmètre clair, des livrables convenus et un budget défini ensemble." secondaryLabel="Comparer les packs" secondaryHref="#packs" />
     <section id="packs" className="studio-section scroll-mt-28"><div className="studio-container">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="studio-kicker">Des bases, pas des cases</p><h2 className="studio-heading mt-3">Choisissez votre priorité.</h2></div><p className="max-w-md text-sm leading-7 text-slate-600">Tous les projets sont chiffrés sur devis. Les packs se personnalisent après un échange de cadrage.</p></div>
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="studio-kicker">Des bases, pas des cases</p><h2 className="studio-heading mt-3">Choisissez votre priorité.</h2></div><p className="max-w-md text-base leading-7 text-slate-600">Tous les projets sont chiffrés sur devis. Les packs se personnalisent après un échange de cadrage.</p></div>
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {offers.map((offer, index) => <article key={offer.title} data-tone={["cyan", "indigo", "mint", "amber", "orchid"][index]} className="studio-panel themed-card flex flex-col p-7">
           <div className="flex items-center justify-between"><p className="studio-kicker">{offer.label}</p><span className="font-mono text-sm text-slate-500">0{index + 1}</span></div>

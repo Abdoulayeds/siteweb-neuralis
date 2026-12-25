@@ -38,6 +38,13 @@ Ouvrir [http://localhost:3000](http://localhost:3000). Les pages se trouvent dan
 
 Ces commandes sont relancees automatiquement par la CI GitHub Actions (`.github/workflows/ci.yml`) a chaque Pull Request et a chaque push sur `main`. Guide : [docs/ci-cd.md](docs/ci-cd.md).
 
+## Ajouter ou modifier une page de referencement
+
+- Pages par besoin : `src/lib/seo-landing-pages*.ts` (un objet = une page, ajoutee au sitemap et au moteur "Que recherchez-vous ?", controlee par `tests/seo.test.mjs`).
+- NEURALIS Campus : `src/lib/campus.ts` (textes, ecrans, questions).
+- Illustrations animees : apres modification d un `*-technical.svg`, lancer `node scripts/still-illustrations.mjs` pour regenerer les copies fixes utilisees par les cartes.
+- Pas d affirmation inverifiable ("n°1", "la meilleure") : le test la refuse.
+
 ## Deploiement
 
 Le site est deploye sur Render a partir de l'export statique genere par `npm run build`.

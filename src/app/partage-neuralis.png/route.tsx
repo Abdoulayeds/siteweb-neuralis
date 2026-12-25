@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 
+// Une route avec extension .png : l’hébergeur statique la sert en image/png.
+// La convention opengraph-image produit un fichier sans extension, servi sans type image.
 export const dynamic = "force-static";
-export const alt = "NEURALIS — Le partenaire digital des entreprises ambitieuses au Mali";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-export default function OpenGraphImage() {
+export function GET() {
   return new ImageResponse(
     <div
       style={{

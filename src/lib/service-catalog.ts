@@ -24,7 +24,7 @@ export const serviceCatalog: ServiceDefinition[] = [
     summary: "Présentez votre activité avec un site clair, soigné et pensé pour faciliter la prise de contact.",
     description:
       "Nous concevons des sites vitrines, institutionnels et marchands qui rendent votre offre compréhensible dès les premières pages. Contenus, navigation et parcours de contact sont organisés autour de vos visiteurs, avec une attention particulière à l’usage sur mobile.",
-    image: "/images/services/sites-web-technical.svg",
+    image: "/images/services/fixes/sites-web-technical.svg",
     imageAlt: "Illustration d’un site professionnel sur ordinateur et mobile, avec navigation et bouton de contact",
     forWho: ["PME et entreprises", "Commerces", "Écoles et centres de formation", "ONG et associations", "Cabinets et indépendants"],
     deliverables: [
@@ -59,7 +59,7 @@ export const serviceCatalog: ServiceDefinition[] = [
     summary: "Transformez un besoin métier en une application utile, avec des parcours simples et des fonctions ciblées.",
     description:
       "Nous développons des applications pour gérer des demandes, des réservations, des opérations ou des espaces clients. Le projet démarre par les usages prioritaires, puis avance par étapes pour valider les fonctionnalités avec les personnes qui les utiliseront.",
-    image: "/images/services/applications-technical.svg",
+    image: "/images/services/fixes/applications-technical.svg",
     imageAlt: "Illustration d’une application web et mobile avec demandes, planning et suivi des interventions",
     forWho: ["PME", "Startups", "Équipes opérationnelles", "Commerces et prestataires", "Porteurs de projets"],
     deliverables: [
@@ -94,7 +94,7 @@ export const serviceCatalog: ServiceDefinition[] = [
     summary: "Centralisez vos activités dans une plateforme adaptée à vos équipes, vos processus et vos règles de gestion.",
     description:
       "Nous accompagnons les écoles et les organisations dans la mise en place de plateformes de formation et de gestion. Cours, inscriptions, stocks, clients ou suivi administratif sont structurés dans un périmètre cohérent, à partir d’une solution existante ou d’un développement adapté.",
-    image: "/images/services/plateformes-technical.svg",
+    image: "/images/services/fixes/plateformes-technical.svg",
     imageAlt: "Illustration d’une plateforme métier avec modules de gestion, documents et droits d’accès",
     forWho: ["Écoles et établissements", "Centres de formation", "PME", "ONG et associations", "Services administratifs"],
     deliverables: [
@@ -164,7 +164,7 @@ export const serviceCatalog: ServiceDefinition[] = [
     summary: "Transformez vos fichiers et vos données d’activité en indicateurs compréhensibles et en rapports utiles.",
     description:
       "Nous organisons vos données pour construire des tableaux de bord qui répondent à des questions de gestion précises. Les sources, les règles de calcul et la fréquence de mise à jour sont définies avec vos équipes pour donner du sens aux indicateurs.",
-    image: "/images/services/data-technical.svg",
+    image: "/images/services/fixes/data-technical.svg",
     imageAlt: "Illustration d’un tableau de bord analytique avec indicateurs, courbe d’évolution et répartition par catégorie",
     forWho: ["Directions de PME", "Équipes commerciales", "Établissements de formation", "Responsables opérationnels", "ONG et associations"],
     deliverables: [
@@ -199,7 +199,7 @@ export const serviceCatalog: ServiceDefinition[] = [
     summary: "Simplifiez les tâches répétitives avec des automatisations ciblées et une IA intégrée à vos usages.",
     description:
       "Nous identifions les tâches qui peuvent être automatisées et les situations où un assistant IA apporte une aide concrète. Les solutions sont testées sur des cas représentatifs, avec des règles de confidentialité et une validation humaine adaptée aux décisions importantes.",
-    image: "/images/services/ia-technical.svg",
+    image: "/images/services/fixes/ia-technical.svg",
     imageAlt: "Illustration d’un flux IA reliant des documents à un assistant, des actions automatisées et une validation humaine",
     forWho: ["Équipes administratives", "Services clients", "PME", "Centres de formation", "Entrepreneurs"],
     deliverables: [
