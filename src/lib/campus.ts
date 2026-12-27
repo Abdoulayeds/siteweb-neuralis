@@ -30,9 +30,9 @@ export const campusModules = [
 ] as const;
 
 export const campusFaq = [
-  { question: "À qui s’adresse NEURALIS Campus ?", answer: "Aux universités, instituts et grandes écoles qui veulent réunir la scolarité, la caisse, les notes et les cours en ligne dans un même logiciel." },
-  { question: "Faut-il installer un logiciel ?", answer: "Non. NEURALIS Campus s’utilise dans un navigateur, sur ordinateur et sur téléphone. Chaque université dispose de sa propre adresse et de sa propre base de données." },
-  { question: "Le logiciel fonctionne-t-il avec une connexion lente ?", answer: "Les écrans du quotidien sont conçus pour s’ouvrir en quelques secondes sur une connexion 3G lente." },
-  { question: "Pouvons-nous reprendre nos fichiers Excel ?", answer: "Oui. Les étudiants, les classes et les soldes déjà payés peuvent être repris depuis vos fichiers, avec un contrôle ligne par ligne." },
-  { question: "Combien coûte NEURALIS Campus ?", answer: "Le tarif est établi sur devis selon la taille de l’université et les modules choisis. Un essai gratuit de 30 jours est possible après étude de la demande." },
+  { question: "À qui s’adresse NEURALIS Campus ?", answer: "Aux universités, instituts et grandes écoles qui veulent réunir la scolarité, la caisse, les notes et les cours en ligne dans un même logiciel." },
+  { question: "Faut-il installer un logiciel ?", answer: "Non. NEURALIS Campus s’utilise dans un navigateur, sur ordinateur et sur téléphone. Chaque université dispose de sa propre adresse et de sa propre base de données." },
+  { question: "Le logiciel fonctionne-t-il avec une connexion lente ?", answer: "Les écrans du quotidien sont conçus pour s’ouvrir en quelques secondes sur une connexion 3G lente." },
+  { question: "Pouvons-nous reprendre nos fichiers Excel ?", answer: "Oui. Les étudiants, les classes et les soldes déjà payés peuvent être repris depuis vos fichiers, avec un contrôle ligne par ligne." },
+  { question: "Combien coûte NEURALIS Campus ?", answer: "Le tarif est établi sur devis selon la taille de l’université et les modules choisis. Un essai gratuit de 30 jours est possible après étude de la demande." },
 ] as const;

@@ -1,0 +1,9 @@
+.panel { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+.panel[hidden] { display: none; }
+.panel img { display: block; width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 0 0 1px #d5e1ea, 0 34px 80px -28px rgba(15, 23, 42, 0.42); }
+.panel p { margin: 0.9rem 0 1.4rem; color: var(--text-secondary); font-size: 1.125rem; line-height: 1.6; }
+@media (max-width: 1023px) { .tabs.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .tabs.tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}

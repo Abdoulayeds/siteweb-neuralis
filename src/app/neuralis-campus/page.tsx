@@ -42,7 +42,7 @@ const guarantees = [
 export default function CampusPage() {
   return <>
     <JsonLd data={[softwareSchema, faqSchema(campusFaq)]} />
-    <PageHero eyebrow={campus.title} title={campus.h1} description={campus.intro} primaryLabel="Demander une démonstration" primaryHref="/contact" secondaryLabel="Visiter le site de Campus" secondaryHref={campus.url} breadcrumbs={<Breadcrumbs crumbs={[{ name: "Accueil", path: "/" }, { name: "Projets", path: "/projets" }, { name: campus.name, path: campus.path }]} />} />
+    <PageHero eyebrow={campus.title} title={campus.h1} description={campus.intro} primaryLabel="Demander une démonstration" primaryHref="/contact" secondaryLabel="Visiter le site de Campus" secondaryHref={campus.url} breadcrumbs={<Breadcrumbs crumbs={[{ name: "Accueil", path: "/" }, { name: "Réalisations", path: "/projets" }, { name: campus.name, path: campus.path }]} />} />
 
     <section id="ecrans" className="studio-section scroll-mt-28"><div className="studio-container">
       <h2 className="studio-heading max-w-3xl">Chaque service fait son travail une fois. Les autres en profitent aussitôt.</h2>
@@ -59,11 +59,11 @@ export default function CampusPage() {
       <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">{guarantees.map(item => <div key={item.title} className="guide-item"><h3>{item.title}</h3><p>{item.text}</p></div>)}</div>
     </div></section>
 
-    <section className="studio-section studio-section-tint"><div className="studio-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <section id="questions" className="studio-section ribbon-section ribbon-title-side"><div className="studio-container sector-grid">
       <div><h2 className="studio-heading">Vos questions sur Campus.</h2><Link href={campus.url} className="studio-link mt-6">Voir les offres sur campus.neuralis-mali.com <ArrowUpRight className="h-4 w-4" aria-hidden /></Link></div>
       <div className="grid content-start gap-3">{campusFaq.map(item => <details key={item.question} className="studio-faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
-    </div></section>
+    </div>
 
-    <section className="studio-section"><div className="studio-container"><div className="studio-cta"><div><h2 className="studio-heading">Voyez NEURALIS Campus avec votre université.</h2><p className="studio-copy mt-4">Une démonstration se fait à Bamako ou à distance, avec la direction, la scolarité et la caisse.</p></div><ButtonLink href="/contact">Demander une démonstration</ButtonLink></div></div></section>
+    <div className="studio-container mt-14 lg:mt-20"><div className="studio-cta"><div><h2 className="studio-heading">Voyez NEURALIS Campus avec votre université.</h2><p className="studio-copy mt-4">Une démonstration se fait à Bamako ou à distance, avec la direction, la scolarité et la caisse.</p></div><ButtonLink href="/contact">Demander une démonstration</ButtonLink></div></div></section>
   </>;
 }

@@ -1,22 +1,23 @@
 import type { MetadataRoute } from "next";
 import { businessInfo } from "@/lib/business-info";
 import { campus, campusScreens } from "@/lib/campus";
-import { seoLandingPages } from "@/lib/seo-landing-pages";
-import { getService, serviceCatalog } from "@/lib/service-catalog";
+import { expertises } from "@/lib/expertises";
+import { projectPages } from "@/lib/projects";
 
 export const dynamic = "force-static";
 
 /** Date de la dernière modification réelle du contenu : à changer à chaque mise à jour importante. */
-const lastModified = new Date("2026-12-25");
+const lastModified = new Date("2026-12-27");
 const absolute = (path: string) => `${businessInfo.siteUrl}${path}`;
 
 const routes: { path: string; priority: number; images?: string[] }[] = [
   { path: "", priority: 1 },
   { path: "/services", priority: 0.9 },
   { path: campus.path, priority: 0.9, images: campusScreens.map((screen) => screen.image) },
-  ...seoLandingPages.map((page) => ({ path: `/${page.slug}`, priority: 0.9, images: [getService(page.serviceId)!.image] })),
-  ...serviceCatalog.map((service) => ({ path: `/services/${service.id}`, priority: 0.8, images: [service.image] })),
-  ...["/solutions", "/offres", "/projets", "/portfolio", "/a-propos", "/contact"].map((path) => ({ path, priority: 0.7 })),
+  ...expertises.map((expertise) => ({ path: `/services/${expertise.id}`, priority: 0.9, images: expertise.photo ? [expertise.photo] : undefined })),
+  ...projectPages.map((project) => ({ path: project.path, priority: 0.8, images: [project.image] })),
+  ...["/solutions", "/projets", "/a-propos", "/contact"].map((path) => ({ path, priority: 0.7 })),
+  ...["/mentions-legales", "/confidentialite"].map((path) => ({ path, priority: 0.2 })),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

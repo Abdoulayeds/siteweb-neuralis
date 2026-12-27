@@ -6,37 +6,6 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
 const reducedMotion = /@media \(prefers-reduced-motion:\s*reduce\)/;
 
-test("service cards reveal a decorative neural circuit overlay on hover and focus", async () => {
-  const [card, styles] = await Promise.all([
-    read("src/components/visual-service-card.tsx"),
-    read("src/components/visual-service-card.module.css"),
-  ]);
-
-  assert.match(card, /import styles from "\.\/visual-service-card\.module\.css"/);
-  assert.match(card, /className=\{styles\.circuit\}[^>]*aria-hidden="true"/);
-  assert.match(card, /data-testid="card-circuit"/);
-  assert.match(card, /styles\.node/, "number badge is styled like a circuit node");
-  assert.match(card, /alt=\{service\.imageAlt\}/);
-
-  assert.match(styles, /stroke-dashoffset/);
-  assert.match(styles, /:focus-within/);
-  assert.match(styles, /\.scan/);
-  assert.match(styles, reducedMotion);
-  assert.doesNotMatch(styles, /transition:[^;]*\b(width|height|top|left|margin|padding)\b/);
-});
-
-test("the neural head carries travelling data signals and stays reduced-motion safe", async () => {
-  const [visual, styles] = await Promise.all([
-    read("src/components/tech-visual.tsx"),
-    read("src/components/tech-visual.module.css"),
-  ]);
-
-  assert.match(visual, /styles\.headSignal/);
-  assert.match(styles, /\.headSignal[^{]*\{[^}]*stroke-dasharray/s);
-  assert.match(styles, /@keyframes signalTravel[^{]*\{[^}]*stroke-dashoffset/s);
-  assert.match(styles, reducedMotion);
-});
-
 test("inner page heroes show a discreet decorative neural constellation", async () => {
   const [hero, styles] = await Promise.all([
     read("src/components/page-hero.tsx"),

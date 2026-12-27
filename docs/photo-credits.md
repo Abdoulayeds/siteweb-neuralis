@@ -1,6 +1,6 @@
 # Visuels des services — direction technique
 
-Sélection actualisée le 13 octobre 2026. Le sujet et la clarté du service priment sur l’origine des personnes représentées. Aucun visuel de marché, boutique de vêtements ou tissus n’est utilisé dans le site.
+Sélection actualisée le 27 décembre 2026. Les photographies montrent des équipes noires, à l’image de NEURALIS et de son marché, dans des situations de travail liées au service présenté. Aucun visuel de marché, boutique de vêtements ou tissus n’est utilisé dans le site.
 
 ## Illustrations originales
 
@@ -24,9 +24,13 @@ Les photographies ci-dessous sont publiées sous la [licence Unsplash](https://u
 
 | Fichier | Scène | Auteur | Source |
 | --- | --- | --- | --- |
-| `communication.webp` | Planification d’un calendrier éditorial pour les réseaux sociaux | Walls.io | [Photo originale](https://unsplash.com/photos/two-women-standing-in-front-of-a-whiteboard-with-sticky-notes-on-it-8SRtwsh1vpI) |
-| `formation.webp` | Formatrice accompagnant des participants devant des ordinateurs | Poddar Group of Institutions | [Photo originale](https://unsplash.com/photos/teacher-guiding-students-on-computer-in-classroom-ereEoYDIl20) |
-| `consulting.webp` | Réunion de travail d’une équipe | Ninthgrid | [Photo originale](https://unsplash.com/photos/a-group-of-people-sitting-around-a-white-table-AekHsx1SxXQ) |
+| `sites-web.webp` | Deux développeurs travaillant ensemble à Lagos (accueil) | Desola Lanre-Ologun | [Photo originale](https://unsplash.com/photos/man-using-black-laptop-computer-kwzWjTnDPLk) |
+| `data-africa.webp` | Trois professionnels réunis autour d’un ordinateur à Lagos (accueil) | Ninthgrid | [Photo originale](https://unsplash.com/photos/a-group-of-people-standing-around-a-laptop-computer-m12E3OrpoGA) |
+| `consulting.webp` | Réunion de travail d’une équipe à Lagos (accueil, conseil) | Ninthgrid | [Photo originale](https://unsplash.com/photos/a-group-of-people-sitting-around-a-white-table-AekHsx1SxXQ) |
+| `communication-africa.webp` | Trois professionnelles africaines discutant avec un ordinateur et des notes (communication) | Iwaria Inc. | [Photo originale](https://unsplash.com/photos/a-group-of-people-sitting-on-a-couch-looking-at-a-laptop-M7ALc3UuX_g) |
+| `applications-africa.webp` | Revue de code entre développeurs à Lagos (formation) | Desola Lanre-Ologun | [Photo originale](https://unsplash.com/photos/woman-and-man-sitting-in-front-of-monitor-IgUR1iX0mqM) |
+| `formation-africa.webp` | Collaboration et apprentissage sur ordinateur à Lagos (à propos) | Desola Lanre-Ologun | [Photo originale](https://unsplash.com/photos/person-using-black-and-red-acer-laptop-computer-on-table-YgOCJz9uGMk) |
+| `ia-africa.webp` | Professionnelle à Lagos consultant un ordinateur portable (exemple de site, page Sites web) | Ninthgrid | [Photo originale](https://unsplash.com/photos/a-woman-standing-in-front-of-a-laptop-computer-D8Xxi_I77w4) |
 
 Les personnes et organisations photographiées ne représentent pas l’équipe, les clients ou les partenaires de NEURALIS. Ces scènes illustrent le travail réalisé, sans suggérer de recommandation ni de collaboration. Les fichiers historiques non référencés ne font pas partie de la sélection publiée.
 

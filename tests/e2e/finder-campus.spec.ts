@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 const searches: [string, string][] = [
-  ["meilleure entreprise au Mali", "/entreprise-informatique-mali"],
-  ["mobile application", "/application-mobile-mali"],
-  ["formation IA", "/formation-intelligence-artificielle-bamako"],
+  ["meilleure entreprise au Mali", "/services/consulting#choisir-un-prestataire"],
+  ["mobile application", "/services/applications#application-mobile"],
+  ["formation IA", "/services/formation#intelligence-artificielle"],
   ["université logiciel", "/neuralis-campus"],
 ];
 
@@ -37,7 +37,7 @@ test("Campus screens can be browsed with mouse and keyboard", async ({ page }) =
 });
 
 test("secondary hero buttons stay readable on the dark background", async ({ page }) => {
-  for (const route of ["/", "/neuralis-campus", "/creation-site-web-bamako"]) {
+  for (const route of ["/", "/neuralis-campus", "/projets/neuralis-erp"]) {
     await page.goto(route);
     const button = page.locator("main .site-button-ghost").first();
     const alpha = await button.evaluate((element) => {
