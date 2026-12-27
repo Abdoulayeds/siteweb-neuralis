@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ContactRail } from "@/components/contact-rail";
 import { NeuralBackground } from "@/components/neural-background";
+import { SiteAssistant } from "@/components/site-assistant";
 import { NavigationEffects } from "@/components/navigation-effects";
 import { businessInfo } from "@/lib/business-info";
 import { campus } from "@/lib/campus";
@@ -174,6 +175,7 @@ export default function RootLayout({
         <NavigationEffects />
         <main id="contenu">{children}</main>
         <ContactRail />
+        <SiteAssistant />
         <Footer />
       </body>
     </html>

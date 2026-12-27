@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Logo } from "./logo";
 import styles from "./header.module.css";
 import { NavGroups } from "./nav-groups";
-import { menuForPath, navMenus } from "@/lib/navigation";
+import { menuForPath, navBar, navMenus } from "@/lib/navigation";
 
 /** Horizontal inset (px) of the active underline inside its nav link. */
 const INDICATOR_INSET = 12;
@@ -30,7 +30,7 @@ export function Header() {
   const desktopNavRef = useRef<HTMLElement>(null);
   const mobileTabsRef = useRef<HTMLElement>(null);
   const currentPath = pathname.replace(/\/$/, "") || "/";
-  const activeMenu = menuForPath(currentPath)?.id;
+  const activeMenu = menuForPath(currentPath)?.id ?? navBar.find((item) => item.href === currentPath)?.id;
   const openSection = section === undefined ? activeMenu ?? null : section;
 
   // Denser glass once the page scrolls. Written to a data attribute: no re-render, no layout change.
@@ -60,7 +60,7 @@ export function Header() {
     let cancelled = false;
     const place = () => {
       if (cancelled) return;
-      const active = nav.querySelector<HTMLButtonElement>('button[data-active="true"]');
+      const active = nav.querySelector<HTMLElement>('[data-active="true"]');
       if (!active || active.offsetWidth === 0) {
         nav.dataset.indicator = "off";
         return;
@@ -171,7 +171,9 @@ export function Header() {
       <div className={`studio-container ${styles.bar}`}>
         <div className={styles.brand}><Logo /></div>
         <nav ref={desktopNavRef} className={`hidden xl:flex ${styles.nav}`} aria-label="Navigation principale">
-          {navMenus.map((menu) => (
+          {navBar.map((menu) => !("groups" in menu) ? (
+            <Link key={menu.id} href={menu.href} onClick={closeAll} className={styles.link} data-active={activeMenu === menu.id} aria-current={activeMenu === menu.id ? "page" : undefined}>{menu.label}</Link>
+          ) : (
             <button
               key={menu.id}
               id={`${menuId}-${menu.id}-button`}
@@ -195,7 +197,7 @@ export function Header() {
             onClick={closeAll}
             className={`hidden sm:inline-flex ${styles.cta}`}
           >
-            Nous contacter
+            Parler à un expert
             <ArrowUpRight className={styles.ctaIcon} aria-hidden="true" />
           </Link>
           <button
@@ -212,7 +214,7 @@ export function Header() {
         </div>
       </div>
       <nav ref={mobileTabsRef} aria-label="Accès rapides mobile" className={`mobile-page-tabs xl:hidden ${styles.tabs}`}>
-        {navMenus.map(menu => <Link key={menu.id} href={menu.href} aria-current={activeMenu === menu.id ? "page" : undefined} onClick={closeAll}>{menu.label}</Link>)}
+        {navBar.map(menu => <Link key={menu.id} href={menu.href} aria-current={activeMenu === menu.id ? "page" : undefined} onClick={closeAll}>{menu.label}</Link>)}
       </nav>
       <span className={styles.signal} aria-hidden="true" />
       {navMenus.map((menu) => (
@@ -235,7 +237,11 @@ export function Header() {
       ))}
       <div id={menuId} hidden={!open} className={`xl:hidden ${styles.panel}`}>
         <nav ref={mobileNavRef} className="studio-container grid gap-1 py-5" aria-label="Navigation mobile">
-          {navMenus.map((menu) => (
+          {navBar.map((menu) => !("groups" in menu) ? (
+            <div key={menu.id} className={styles.section}>
+              <Link href={menu.href} onClick={closeAll} className={styles.panelLink} data-active={activeMenu === menu.id} aria-current={activeMenu === menu.id ? "page" : undefined}>{menu.label}</Link>
+            </div>
+          ) : (
             <div key={menu.id} className={styles.section}>
               <button
                 type="button"
@@ -262,7 +268,7 @@ export function Header() {
             onClick={closeAll}
             className={styles.panelCta}
           >
-            Nous contacter
+            Parler à un expert
             <ArrowUpRight className="h-5 w-5 text-[#22d3ee]" aria-hidden="true" />
           </Link>
         </nav>

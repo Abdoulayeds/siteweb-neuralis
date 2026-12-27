@@ -3,8 +3,9 @@ import { expertises, getExpertise } from "../../src/lib/expertises";
 import { businessInfo } from "../../src/lib/business-info";
 import { projectPages, projects } from "../../src/lib/projects";
 import { sectors } from "../../src/lib/sectors";
+import { topicPath, topics } from "../../src/lib/topics";
 
-const pages = ["/", "/neuralis-campus", "/services", "/solutions", "/projets", "/a-propos", "/contact", "/mentions-legales", "/confidentialite", ...projectPages.map(project => project.path), ...expertises.map(expertise => `/services/${expertise.id}`)];
+const pages = ["/", "/neuralis-campus", "/services", "/solutions", "/projets", "/tarifs", "/a-propos", "/contact", "/mentions-legales", "/confidentialite", ...projectPages.map(project => project.path), ...expertises.map(expertise => `/services/${expertise.id}`), ...topics.map(topicPath)];
 
 test("homepage leads once to each expertise, project and sector, without opening a window", async ({ page }) => {
   await page.goto("/");
@@ -27,8 +28,9 @@ test("homepage leads once to each expertise, project and sector, without opening
 });
 
 const glassCards = [
-  ["/", "#expertises .goal-card", 3], ["/", "#questions .studio-faq", 4], ["/projets", ".project-card", projects.length], ["/contact", ".contact-card", 2],
+  ["/", "#expertises .goal-card", 3], ["/", "#questions .studio-faq", 4], ["/projets", ".project-card", projects.length], ["/tarifs", ".price-card", 3], ["/contact", ".contact-card", 2],
   ["/neuralis-campus", ".studio-cta", 1], ["/neuralis-campus", ".studio-faq", 5], ["/services/sites-web", ".studio-faq", 5], ["/services/sites-web", ".lead-advice", 1],
+  ["/services/plateformes", ".lead-advice", 1], ["/erp-pme-mali", ".lead-advice", 1], ["/erp-pme-mali", ".studio-faq", 4],
 ] as const;
 for (const [path, selector, count] of glassCards) {
   test(`${path} ${selector}: the glass lets the background through and stays readable`, async ({ page }) => {
@@ -53,9 +55,9 @@ for (const [path, selector, count] of glassCards) {
   });
 }
 
-test("each expertise opens on its own scene, with nothing cut or too small to read", async ({ page }) => {
-  for (const expertise of expertises) {
-    await page.goto(`/services/${expertise.id}`);
+test("each expertise and topic opens on its own scene, with nothing cut or too small to read", async ({ page }) => {
+  for (const [path, expertise] of [...expertises.map(item => [`/services/${item.id}`, item] as const), ...topics.map(item => [topicPath(item), item] as const)]) {
+    await page.goto(path);
     const scene = page.locator(".ribbon-lead").getByRole("img", { name: expertise.visualAlt });
     await expect(scene).toBeVisible();
     const problems = await scene.evaluate(root => [...root.querySelectorAll<HTMLElement>("*")].filter(item => {
@@ -72,8 +74,8 @@ test("navigation call to action uses the brand navy with readable white text", a
   const isMobile = await page.getByRole("button", { name: "Ouvrir le menu" }).isVisible();
   if (isMobile) await page.getByRole("button", { name: "Ouvrir le menu" }).click();
   const cta = isMobile
-    ? page.getByRole("navigation", { name: "Navigation mobile" }).getByRole("link", { name: "Nous contacter" })
-    : page.locator("header").getByRole("link", { name: "Nous contacter" }).first();
+    ? page.getByRole("navigation", { name: "Navigation mobile" }).getByRole("link", { name: "Parler à un expert" })
+    : page.locator("header").getByRole("link", { name: "Parler à un expert" }).first();
   await expect(cta).toBeVisible();
   const colors = await cta.evaluate(element => {
     const style = getComputedStyle(element);
@@ -185,6 +187,7 @@ test("the overview lists each expertise once and leads to its page", async ({ pa
 
 const summaries = [
   ...expertises.map((expertise) => ({ path: `/services/${expertise.id}`, count: expertise.sections.length + 2 })),
+  ...topics.map((topic) => ({ path: topicPath(topic), count: topic.sections.length + 2 })),
   { path: "/solutions", count: sectors.length },
 ];
 for (const { path, count } of summaries) {
@@ -206,6 +209,20 @@ for (const { path, count } of summaries) {
     }
   });
 }
+
+test("each topic page answers at its own address, and its expertise leads to it", async ({ page }) => {
+  for (const topic of topics) {
+    const response = await page.goto(`/services/${topic.expertiseId}`);
+    expect(response!.status()).toBe(200);
+    await page.locator(`main a[href="${topicPath(topic)}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${topicPath(topic)}$`));
+    await expect(page.locator("main h1")).toHaveText(topic.h1);
+    const direct = await page.goto(topicPath(topic));
+    expect(direct!.request().redirectedFrom()).toBeNull();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${businessInfo.siteUrl}${topicPath(topic)}`);
+    await expect(page.getByRole("navigation", { name: "Fil d’Ariane" }).getByRole("link")).toHaveCount(3);
+  }
+});
 
 test("former addresses lead to the merged pages", async ({ page }) => {
   for (const [from, to] of [["/offres", "/services"], ["/creation-site-web-bamako", "/services/sites-web"], ["/entreprise-informatique-mali", "/services/consulting"]]) {

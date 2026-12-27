@@ -1,5 +1,6 @@
 /**
  * Contenu des pages Expertises : une page par expertise, une section par spécialité.
+ * Un sujet qui a sa propre page (topics.ts) n'est ici que résumé, avec un lien.
  * Règle : une information n'est écrite qu'une fois. La méthode de travail reste dans À propos.
  */
 export type ExpertiseSection = {
@@ -14,12 +15,10 @@ export type ExpertiseSection = {
   link?: { label: string; href: string };
 };
 
-export type Expertise = {
+/** Contenu commun aux pages Expertises et aux pages de sujet (topics.ts). */
+export type ExpertiseContent = {
   id: string;
-  group: "creer" | "organiser" | "developper";
   label: string;
-  /** Phrase unique de la page d'ensemble. */
-  teaser: string;
   h1: string;
   intro: string;
   metaTitle: string;
@@ -32,6 +31,12 @@ export type Expertise = {
   sections: ExpertiseSection[];
   budget: { title: string; text: string }[];
   faq: { question: string; answer: string }[];
+};
+
+export type Expertise = ExpertiseContent & {
+  group: "creer" | "organiser" | "developper";
+  /** Phrase unique de la page d'ensemble. */
+  teaser: string;
 };
 
 export const expertiseGroups = [
@@ -184,7 +189,7 @@ export const expertises: Expertise[] = [
           "Logo, couleurs et typographies",
           "Règles d’utilisation simples",
           "Modèles de publications réutilisables",
-          "Supports professionnels",
+          "Cartes de visite, flyers et autres supports",
         ],
       },
       {
@@ -196,7 +201,7 @@ export const expertises: Expertise[] = [
           "Diagnostic de votre présence actuelle",
           "Profils complets et à jour",
           "Calendrier de publication réaliste",
-          "Création des contenus et animation des comptes retenus",
+          "Visuels, vidéos et animation des comptes retenus",
           "Bilan périodique avec des indicateurs simples",
         ],
         advice: {
@@ -223,28 +228,27 @@ export const expertises: Expertise[] = [
     teaser: "Réunir vos équipes, vos données et vos règles de gestion.",
     h1: "ERP, LMS et plateformes métiers au Mali",
     intro: "Centralisez vos activités dans une plateforme adaptée à vos équipes, à vos processus et à vos règles de gestion.",
-    metaTitle: "ERP pour PME, LMS pour écoles et plateformes au Mali",
+    metaTitle: "Plateformes métiers et LMS pour écoles au Mali",
     metaDescription:
-      "NEURALIS met en place des ERP pour PME et des LMS pour écoles au Mali : clients, stocks, facturation, cours et inscriptions dans un même outil, à Bamako.",
-    keywords: ["ERP Mali", "ERP PME Mali", "logiciel gestion Mali", "gestion stock Bamako", "LMS Mali", "gestion scolaire Mali"],
+      "NEURALIS met en place des plateformes de gestion et des LMS pour écoles au Mali : cours, inscriptions, équipes et données réunis dans un même outil.",
+    keywords: ["plateforme métier Mali", "LMS Mali", "plateforme école Bamako", "gestion scolaire Mali"],
     visualAlt: "Exemple de plateforme de gestion : clients, ventes, stock, équipe et alerte de stock",
     sections: [
       {
         id: "erp-pme",
         title: "ERP pour PME",
         navLabel: "ERP pour PME",
-        text: "Pour les commerces, distributeurs et sociétés de services dont les informations sont réparties dans plusieurs fichiers. Vous choisissez les modules utiles, dans l’ordre de vos priorités.",
+        text: "Pour les commerces, distributeurs et sociétés de services dont les informations sont réparties dans plusieurs fichiers.",
         points: [
-          "Clients, ventes et facturation",
-          "Stock et approvisionnement",
-          "Accès différents selon les responsabilités",
-          "Vue d’ensemble pour la direction",
-          "Reprise de vos fichiers et formation des équipes",
+          "Un même outil pour les clients, le stock et les factures",
+          "Des modules ajoutés selon vos priorités",
+          "Vos fichiers repris et vos équipes formées",
         ],
         advice: {
-          title: "Excel ou ERP : quand changer ?",
-          text: "Un tableur suffit tant qu’une seule personne le met à jour. Dès que plusieurs collègues modifient les stocks, les factures ou les clients, les versions se croisent et les chiffres divergent : c’est le bon moment.",
+          title: "Vous envisagez un ERP ?",
+          text: "Premier module, questions à poser au prestataire, prix : ce sujet a sa page complète.",
         },
+        link: { label: "Tout sur l’ERP pour PME", href: "/erp-pme-mali" },
       },
       {
         id: "lms-ecoles",
@@ -271,7 +275,7 @@ export const expertises: Expertise[] = [
     ],
     faq: [
       { question: "Quelle différence entre un LMS et un ERP ?", answer: "Un LMS organise des cours et des parcours de formation. Un ERP réunit des fonctions de gestion comme les stocks, les ventes ou la facturation. Une même plateforme peut combiner les deux selon la solution retenue." },
-      { question: "Faut-il un ERP complet pour commencer ?", answer: "Non. Pour un commerce, le premier module est souvent le stock ; pour une société de services, la facturation et les relances. Les suivants s’ajoutent ensuite." },
+      { question: "Les élèves doivent-ils avoir un ordinateur ?", answer: "Non. Un LMS peut se consulter sur téléphone. Des supports légers sont à prévoir lorsque la connexion est limitée." },
       { question: "Faut-il remplacer tous nos logiciels ?", answer: "Pas nécessairement. Nous distinguons ce qui fonctionne, ce qui peut être connecté et ce qui mérite d’être remplacé." },
       { question: "Pouvez-vous reprendre nos fichiers actuels ?", answer: "Oui, après examen de leur format, de leur qualité et de leur volume. Un échantillon est validé avec vous avant toute reprise plus large." },
     ],
@@ -281,30 +285,29 @@ export const expertises: Expertise[] = [
     group: "organiser",
     label: "Data",
     teaser: "Transformer vos fichiers en indicateurs utiles.",
-    h1: "Data et tableaux de bord au Mali",
+    h1: "Organiser et analyser vos données au Mali",
     intro: "Transformez vos fichiers et vos données d’activité en indicateurs compréhensibles et en rapports utiles.",
-    metaTitle: "Data, tableaux de bord et Business Intelligence au Mali",
+    metaTitle: "Data au Mali : organiser et analyser vos données",
     metaDescription:
-      "NEURALIS crée à Bamako des tableaux de bord et des rapports pour suivre ventes, stocks, inscriptions et projets à partir de vos fichiers et de vos données.",
-    keywords: ["dashboard Mali", "data Mali", "Business Intelligence Mali", "tableau de bord Bamako", "reporting Mali"],
+      "NEURALIS remet en ordre vos fichiers à Bamako : contrôle des doublons, regroupement des sources et analyse, pour décider avec des données fiables.",
+    keywords: ["data Mali", "analyse de données Mali", "nettoyage de données", "data Bamako"],
     visualAlt: "Exemple de tableau de bord : ventes de lundi à samedi en barres, les plus hautes le samedi, et factures à relancer",
     sections: [
       {
         id: "tableaux-de-bord",
         title: "Tableaux de bord",
         navLabel: "Tableaux de bord",
-        text: "Pour les directions, les équipes commerciales et les équipes projet qui veulent voir leurs chiffres essentiels d’un coup d’œil, sans refaire un fichier à chaque bilan.",
+        text: "Un écran unique pour suivre votre activité, à partir des données que vous avez déjà.",
         points: [
-          "Indicateurs choisis avec les personnes qui les utilisent",
-          "Vues par période, activité ou catégorie",
-          "Rapports réguliers et exports",
-          "Accès selon la sensibilité des données",
-          "Prise en main par vos équipes",
+          "Les bons chiffres pour chaque équipe",
+          "Des bilans plus rapides à préparer",
+          "Une lecture facile, même sur téléphone",
         ],
         advice: {
-          title: "Un bon tableau de bord répond à une question",
-          text: "Combien avons-nous vendu cette semaine ? Qui n’a pas encore payé ? Quel produit s’essouffle ? Nous partons de vos trois ou quatre questions les plus fréquentes, puis nous cherchons les données qui y répondent.",
+          title: "Quels chiffres suivre ?",
+          text: "Exemples par activité, règles de calcul, budget : ce sujet a sa page complète.",
         },
+        link: { label: "Tout sur les tableaux de bord", href: "/dashboard-data-mali" },
       },
       {
         id: "donnees-fiables",
@@ -318,8 +321,8 @@ export const expertises: Expertise[] = [
           "Actualisation automatique ou import régulier",
         ],
         advice: {
-          title: "S’accorder sur les définitions",
-          text: "Une vente compte-t-elle à la commande ou au paiement ? Ces règles sont écrites et affichées avec le tableau de bord, pour que chacun lise la même chose.",
+          title: "Un fichier, un responsable",
+          text: "Désignez pour chaque fichier la personne qui le met à jour, et le jour où elle le fait. Cette habitude évite plus d’erreurs qu’un nouveau logiciel.",
         },
       },
     ],
@@ -329,9 +332,9 @@ export const expertises: Expertise[] = [
     ],
     faq: [
       { question: "Nos données sont dans Excel : est-ce suffisant ?", answer: "Oui, c’est un bon point de départ. Nous vérifions la structure et la cohérence des fichiers avant de construire les indicateurs." },
-      { question: "Faut-il déjà avoir beaucoup de données ?", answer: "Non. La qualité et la régularité de la collecte comptent autant que le volume." },
-      { question: "Les chiffres seront-ils mis à jour automatiquement ?", answer: "Cela dépend de l’accès aux sources. Lorsque l’automatisation n’est pas possible, un import régulier est prévu et documenté." },
-      { question: "Qui pourra consulter les tableaux de bord ?", answer: "Vous le décidez. Les droits de consultation et de modification sont définis avec vous, personne par personne ou par équipe." },
+      { question: "Et si nos informations sont encore sur papier ?", answer: "On commence par un fichier de saisie simple, avec les seules colonnes utiles. Quelques semaines de saisie régulière permettent déjà un premier suivi." },
+      { question: "Faut-il acheter un logiciel comme Power BI ?", answer: "Pas toujours. Un tableur bien construit peut suffire. Un outil spécialisé devient utile avec plusieurs sources ou de nombreux lecteurs." },
+      { question: "Qui pourra consulter nos données ?", answer: "Vous le décidez. Les droits de consultation et de modification sont définis avec vous, personne par personne ou par équipe." },
     ],
   },
   {
@@ -339,30 +342,29 @@ export const expertises: Expertise[] = [
     group: "organiser",
     label: "Intelligence artificielle",
     teaser: "Simplifier les tâches répétitives, sous votre contrôle.",
-    h1: "Chatbots, agents IA et automatisation au Mali",
+    h1: "Intelligence artificielle et agents IA au Mali",
     intro: "Simplifiez les tâches répétitives avec une intelligence artificielle limitée à un usage précis et contrôlée par vos équipes.",
-    metaTitle: "Agents IA, chatbots et automatisation au Mali",
+    metaTitle: "Agents IA et intelligence artificielle au Mali",
     metaDescription:
-      "NEURALIS conçoit à Bamako des chatbots, des agents IA et des automatisations : réponses aux clients, tri des demandes, documents, avec validation humaine.",
-    keywords: ["agent IA Mali", "chatbot IA Mali", "intelligence artificielle Mali", "automatisation Mali", "chatbot WhatsApp Mali"],
+      "NEURALIS conçoit à Bamako des agents IA qui trient vos demandes, lisent vos documents et préparent vos rapports, avec une validation humaine.",
+    keywords: ["agent IA Mali", "intelligence artificielle Mali", "agent IA Bamako", "IA entreprise Mali"],
     visualAlt: "Exemple d’assistant : une question de client, une réponse avec sa source et une demande transmise à l’équipe",
     sections: [
       {
         id: "chatbots",
         title: "Chatbots",
         navLabel: "Chatbots",
-        text: "Un assistant qui répond aux questions courantes de vos clients ou de vos équipes, à partir de vos informations validées, et passe le relais à une personne quand il le faut.",
+        text: "Un assistant qui répond aux questions fréquentes de vos clients ou de vos équipes, sur votre site ou sur WhatsApp.",
         points: [
-          "Base de réponses issue de vos documents",
-          "Intégration à votre site ou à votre outil interne",
-          "Relais vers une personne pour les demandes sensibles",
-          "Tests sur des questions réelles",
-          "Formation à l’outil et à ses limites",
+          "Des réponses tirées de vos informations",
+          "Une personne prend le relais si besoin",
+          "Un premier usage limité, puis élargi",
         ],
         advice: {
-          title: "Sur le site ou sur WhatsApp ?",
-          text: "Sur votre site, le chatbot aide les visiteurs qui comparent. Sur WhatsApp, il répond là où vos clients écrivent déjà, mais il dépend des conditions du service et demande un numéro dédié.",
+          title: "Un chatbot pour votre entreprise ?",
+          text: "Rôle à lui confier, réponses à préparer, budget : ce sujet a sa page complète.",
         },
+        link: { label: "Tout sur les chatbots IA", href: "/chatbot-ia-mali" },
       },
       {
         id: "agents-ia",
@@ -390,7 +392,7 @@ export const expertises: Expertise[] = [
       { question: "L’IA peut-elle se tromper ?", answer: "Oui. C’est pourquoi son périmètre est limité, ses résultats sont testés et les décisions importantes restent validées par une personne." },
       { question: "Comment sont traitées les données confidentielles ?", answer: "Avant tout développement, nous listons avec vous les données concernées, celles à exclure ou à anonymiser, et les services d’IA envisagés." },
       { question: "Faut-il changer nos logiciels ?", answer: "Pas nécessairement. L’IA peut s’appuyer sur vos fichiers, votre messagerie ou vos outils actuels lorsque leurs accès le permettent." },
-      { question: "Que faut-il préparer ?", answer: "Rassemblez les vingt questions que l’on vous pose le plus et vos réponses officielles. Ce document fait la qualité du résultat, plus que le modèle d’IA utilisé." },
+      { question: "Par quelle tâche commencer ?", answer: "Par une tâche fréquente, répétitive et facile à vérifier. Vous mesurez vite le temps gagné, et une erreur se corrige sans conséquence." },
     ],
   },
   {

@@ -7,7 +7,7 @@ const COMMON_WORDS = new Set(
   "a au aux avec bamako besoin cherche chercher creation creer d de des du en entreprise entreprises est et faire fait il je l la le les ma mali malienne me meilleur meilleure meilleures meilleurs mes mon nous on ou par pour qui quelle quel recherche service services societe agence prestataire solution sur top trouver un une veux votre vos y".split(" "),
 );
 
-const DEFAULT_LINKS = ["/services/consulting#choisir-un-prestataire", "/services/sites-web#site-professionnel", "/services/applications#application-mobile", "/services/data#tableaux-de-bord", "/services/ia#agents-ia"];
+const DEFAULT_LINKS = ["/services/consulting#choisir-un-prestataire", "/services/sites-web#site-professionnel", "/services/applications#application-mobile", "/dashboard-data-mali", "/services/ia#agents-ia"];
 
 function normalize(text: string): string[] {
   return text
@@ -25,12 +25,12 @@ export const searchEntries: SearchEntry[] = [
   { href: "/services/sites-web#e-commerce", title: "Création de sites e-commerce", hint: "Vendre vos produits avec un catalogue clair et un parcours de commande adapté.", terms: "ecommerce e-commerce boutique ligne vendre vente magasin marketplace produit paiement site internet" },
   { href: "/services/applications#application-web", title: "Développement d’applications web", hint: "Transformer un processus manuel en outil adapté à vos équipes.", terms: "application web logiciel sur mesure developpement developpeur plateforme saas appli app portail" },
   { href: "/services/applications#application-mobile", title: "Création d’applications mobiles", hint: "Mettre votre service dans la poche de vos clients ou de vos équipes.", terms: "application mobile telephone android iphone ios appli app smartphone developpement developpeur" },
-  { href: "/services/communication#identite-visuelle", title: "Logo et identité visuelle", hint: "Une identité reconnaissable sur tous vos supports.", terms: "communication logo branding charte graphique design marque identite" },
-  { href: "/services/communication#reseaux-sociaux", title: "Réseaux sociaux et contenus", hint: "Tenir une présence régulière sur les canaux de vos clients.", terms: "communication digitale marketing reseaux sociaux facebook instagram tiktok community manager publicite" },
-  { href: "/services/plateformes#erp-pme", title: "ERP pour PME", hint: "Réunir clients, stocks, ventes et factures dans un même outil.", terms: "erp gestion stock facturation facture caisse pme crm logiciel" },
+  { href: "/services/communication#identite-visuelle", title: "Logo et identité visuelle", hint: "Une identité reconnaissable sur tous vos supports.", terms: "communication logo branding charte graphique design marque identite carte visite flyer affiche support" },
+  { href: "/services/communication#reseaux-sociaux", title: "Réseaux sociaux et contenus", hint: "Tenir une présence régulière sur les canaux de vos clients.", terms: "communication digitale marketing reseaux sociaux facebook instagram tiktok community manager publicite video" },
+  { href: "/erp-pme-mali", title: "ERP pour PME", hint: "Réunir clients, stocks, ventes et factures dans un même outil.", terms: "erp gestion stock facturation facture caisse pme crm logiciel" },
   { href: "/services/plateformes#lms-ecoles", title: "LMS pour écoles", hint: "Réunir les cours, les inscriptions et le suivi des apprenants.", terms: "ecole lms erp elearning cours en ligne scolaire college lycee plateforme gestion" },
-  { href: "/services/data#tableaux-de-bord", title: "Tableaux de bord et data", hint: "Suivre vos chiffres essentiels et préparer vos rapports.", terms: "dashboard tableau bord data donnee analyse bi business intelligence power bi kpi rapport reporting statistique" },
-  { href: "/services/ia#chatbots", title: "Chatbots IA", hint: "Répondre aux questions courantes, sur votre site ou sur WhatsApp.", terms: "chatbot ia intelligence artificielle whatsapp bot assistant automatisation" },
+  { href: "/dashboard-data-mali", title: "Tableaux de bord et data", hint: "Suivre vos chiffres essentiels et préparer vos rapports.", terms: "dashboard tableau bord data donnee analyse bi business intelligence power bi kpi rapport reporting statistique" },
+  { href: "/chatbot-ia-mali", title: "Chatbots IA", hint: "Répondre aux questions courantes, sur votre site ou sur WhatsApp.", terms: "chatbot ia intelligence artificielle whatsapp bot assistant automatisation" },
   { href: "/services/ia#agents-ia", title: "Agents IA et automatisation", hint: "Confier une tâche répétitive à l’IA en gardant la main sur les décisions.", terms: "agent ia intelligence artificielle automatisation automatiser assistant autonome" },
   { href: "/services/formation#web-et-mobile", title: "Formation développement web et mobile", hint: "Apprendre à créer un site ou une application en construisant un vrai projet.", terms: "formation apprendre cours coder programmation developpement web mobile application developpeur stage informatique" },
   { href: "/services/formation#intelligence-artificielle", title: "Formation en intelligence artificielle", hint: "Utiliser l’IA au travail avec méthode, sans exposer ses données.", terms: "formation apprendre cours ia intelligence artificielle chatgpt atelier" },
@@ -47,6 +47,7 @@ export const searchEntries: SearchEntry[] = [
   { href: "/projets/blocktask", title: "BlockTask", hint: "Confier une mission à un prestataire vérifié et suivre son travail.", terms: "mission livraison reparation menage demenagement plateforme" },
   { href: "/projets/neuralis-mobility", title: "Neuralis Mobility", hint: "Suivre les dossiers d’une agence de placement universitaire.", terms: "placement universitaire etude etranger visa admission orientation dossier etudiant" },
   { href: "/projets/wassa-sugu", title: "Wassa Sugu", hint: "Découvrir une place de marché web et mobile créée pour un client.", terms: "place marche marketplace achat boutique quartier realisation projet client" },
+  { href: "/tarifs", title: "Tarifs", hint: "Voir le prix de départ de chaque solution, en FCFA.", terms: "prix tarif cout coute combien cher budget devis gratuit fcfa cfa promotion reduction offre nouvel tranche payer" },
   { href: "/projets", title: "Nos réalisations", hint: "Voir et essayer tous nos projets.", terms: "projet portfolio reference exemple realisation demonstration" },
 ];
 

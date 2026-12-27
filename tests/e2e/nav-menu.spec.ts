@@ -57,7 +57,7 @@ test.describe("desktop panels", () => {
     const nav = page.getByRole("navigation", { name: "Navigation principale" });
     await nav.getByRole("button", { name: "Expertises" }).click();
     await page.getByRole("group", { name: "Expertises", exact: true }).getByRole("link", { name: "ERP pour PME" }).click();
-    await expect(page).toHaveURL(/\/services\/plateformes#erp-pme$/);
+    await expect(page).toHaveURL(/\/erp-pme-mali$/);
     await expect(page.locator('header [role="group"]:visible')).toHaveCount(0);
     await expect(nav.getByRole("button", { name: "Expertises" })).toHaveAttribute("data-active", "true");
 

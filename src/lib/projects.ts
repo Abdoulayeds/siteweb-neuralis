@@ -1,5 +1,8 @@
 import { campus } from "./campus.ts";
 
+/** Prix d’appel de l’abonnement Neuralis ERP, écrit ici une seule fois. */
+export const erpMonthlyPrice = "2 500 FCFA";
+
 export type ProjectDetail = {
   h1: string;
   intro: string;
@@ -78,7 +81,7 @@ export const projects: Project[] = [
         { title: "Gérer", items: ["Tableau de pilotage", "Approbations à distance", "Journal des actions"] },
         { title: "Sans réseau", items: ["Ventes gardées sur l’appareil", "Envoi au retour de la connexion"] },
       ],
-      status: ["Le logiciel est en ligne, avec de premiers utilisateurs.", "L’essai dure 30 jours, puis l’abonnement commence à 2 500 FCFA par mois."],
+      status: ["Le logiciel est en ligne, avec de premiers utilisateurs.", `L’essai dure 30 jours, puis l’abonnement commence à ${erpMonthlyPrice} par mois.`],
     },
   },
   {

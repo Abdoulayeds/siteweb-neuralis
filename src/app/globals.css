@@ -501,12 +501,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 .lead-advice p { max-width: 62ch; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.7; }
 /* Deux fonds à rubans qui se suivent se fondent l'un dans l'autre. */
 .ribbon-section.ribbon-fade-end { border-bottom: 0; --veil-end: linear-gradient(0deg, var(--veil), rgba(227, 241, 248, 0) 9rem); }
-:is(.goal-card, .project-card, .contact-card, .studio-cta, .studio-faq, .lead-advice) { --text-secondary: #334155; --neuralis-cyan-ink: #064e5f; border: 1px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 26px 60px -32px rgba(15, 23, 42, .5); -webkit-backdrop-filter: blur(18px) saturate(1.35); backdrop-filter: blur(18px) saturate(1.35); transition: transform 280ms cubic-bezier(.2,.8,.2,1), background-color 280ms ease, box-shadow 280ms ease; }
+:is(.goal-card, .project-card, .contact-card, .price-card, .studio-cta, .studio-faq, .lead-advice) { --text-secondary: #334155; --neuralis-cyan-ink: #064e5f; border: 1px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 26px 60px -32px rgba(15, 23, 42, .5); -webkit-backdrop-filter: blur(18px) saturate(1.35); backdrop-filter: blur(18px) saturate(1.35); transition: transform 280ms cubic-bezier(.2,.8,.2,1), background-color 280ms ease, box-shadow 280ms ease; }
 :is(.goal-card, .project-card):hover { transform: translateY(-4px); background: rgba(255, 255, 255, .7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 34px 70px -32px rgba(15, 23, 42, .6); }
 .studio-faq { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 14px 30px -20px rgba(15, 23, 42, .45); }
 .studio-faq:is(:hover, [open]) { background: rgba(255, 255, 255, .74); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :is(.goal-card, .project-card, .contact-card, .studio-cta, .studio-faq, .lead-advice) { background: rgba(255, 255, 255, .92); } }
-@media (prefers-reduced-transparency: reduce) { :is(.goal-card, .project-card, .contact-card, .studio-cta, .studio-faq, .lead-advice), :is(.goal-card, .project-card, .studio-faq):hover { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :is(.goal-card, .project-card, .contact-card, .price-card, .studio-cta, .studio-faq, .lead-advice) { background: rgba(255, 255, 255, .92); } }
+@media (prefers-reduced-transparency: reduce) { :is(.goal-card, .project-card, .contact-card, .price-card, .studio-cta, .studio-faq, .lead-advice), :is(.goal-card, .project-card, .studio-faq):hover { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { :is(.goal-card, .project-card), :is(.goal-card, .project-card):hover { transform: none; transition: none; } }
 .goal-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: clamp(1rem, 1.6vw, 1.4rem); border-radius: 1.75rem; }
 .goal-grid { display: grid; gap: 1.5rem; margin-top: clamp(2.25rem, 4vw, 3.5rem); }
@@ -553,6 +553,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 .contact-grid { display: grid; gap: 2.75rem clamp(2.25rem, 6vw, 5.25rem); align-items: start; }
 @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); } }
 .contact-card { display: grid; gap: 1.15rem; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 1.75rem; }
+.price-card { padding: clamp(1.4rem, 2.4vw, 1.9rem); border-radius: 1.75rem; }
+.price-card h3 { color: var(--neuralis-navy); font-size: 1.4rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.price-card ul { margin-top: .6rem; padding: 0; list-style: none; }
+.price-card li { padding-block: .65rem; border-top: 1px solid rgba(15, 23, 42, .16); color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.5; }
+.price-card li:first-child { border-top: 0; }
 .contact-card h2 { color: var(--neuralis-navy); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
 .contact-card label { color: var(--neuralis-navy); font-weight: 650; }
 .contact-card label small { color: #52636f; font-size: .94rem; font-weight: 500; }

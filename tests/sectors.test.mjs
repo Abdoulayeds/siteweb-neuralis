@@ -4,9 +4,10 @@ import { expertises } from "../src/lib/expertises.ts";
 import { navMenus } from "../src/lib/navigation.ts";
 import { projects } from "../src/lib/projects.ts";
 import { sectors } from "../src/lib/sectors.ts";
+import { topicPath, topics } from "../src/lib/topics.ts";
 
 test("each sector leads to an existing answer, never listed twice", () => {
-  const targets = new Set(expertises.flatMap((expertise) => [`/services/${expertise.id}`, ...expertise.sections.map((section) => `/services/${expertise.id}#${section.id}`)]));
+  const targets = new Set([...topics.map(topicPath), ...expertises.flatMap((expertise) => [`/services/${expertise.id}`, ...expertise.sections.map((section) => `/services/${expertise.id}#${section.id}`)])]);
   const links = sectors.flatMap((sector) => sector.situations.map((situation) => situation.href));
   for (const sector of sectors) assert.equal(sector.situations.length, 3, sector.id);
   for (const href of links) assert.ok(targets.has(href), href);

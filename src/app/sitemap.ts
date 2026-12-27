@@ -3,6 +3,7 @@ import { businessInfo } from "@/lib/business-info";
 import { campus, campusScreens } from "@/lib/campus";
 import { expertises } from "@/lib/expertises";
 import { projectPages } from "@/lib/projects";
+import { topicPath, topics } from "@/lib/topics";
 
 export const dynamic = "force-static";
 
@@ -15,6 +16,8 @@ const routes: { path: string; priority: number; images?: string[] }[] = [
   { path: "/services", priority: 0.9 },
   { path: campus.path, priority: 0.9, images: campusScreens.map((screen) => screen.image) },
   ...expertises.map((expertise) => ({ path: `/services/${expertise.id}`, priority: 0.9, images: expertise.photo ? [expertise.photo] : undefined })),
+  ...topics.map((topic) => ({ path: topicPath(topic), priority: 0.9 })),
+  { path: "/tarifs", priority: 0.9 },
   ...projectPages.map((project) => ({ path: project.path, priority: 0.8, images: [project.image] })),
   ...["/solutions", "/projets", "/a-propos", "/contact"].map((path) => ({ path, priority: 0.7 })),
   ...["/mentions-legales", "/confidentialite"].map((path) => ({ path, priority: 0.2 })),

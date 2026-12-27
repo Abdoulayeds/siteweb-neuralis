@@ -55,6 +55,24 @@
 .chat small { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; }
 .chat small svg { width: 1rem; height: 1rem; }
 
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices li { padding: 0.35rem 0.85rem; border: 1px solid #1d5fd1; border-radius: 99px; color: #174ca8; font-size: 0.9rem; font-weight: 650; }
+
+.invoice li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; border-bottom: 1px solid #d7e2ea; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.invoice li:first-child { padding-top: 0; }
+.invoice li b, .invoice li small { display: block; line-height: 1.35; }
+.invoice li b { font-weight: 650; }
+.invoice > p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding-block: 0.9rem 0.6rem; font-weight: 650; }
+.invoice > p b { font-size: clamp(1.4rem, 5.6cqi, 1.9rem); font-weight: 700; letter-spacing: -0.03em; }
+
+/* Une seule série : une seule couleur, la valeur est écrite sur chaque ligne. */
+.shops p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; }
+.shops p b { font-size: clamp(1.5rem, 6.5cqi, 2.1rem); font-weight: 700; letter-spacing: -0.03em; }
+.shops ol { display: grid; gap: 1rem; margin-top: 1.3rem; padding-bottom: 0.8rem; }
+.shops li span { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+.shops li b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.shops li i { display: block; height: 0.85rem; margin-top: 0.35rem; border-radius: 0 4px 4px 0; background: #1d5fd1; }
+
 .brand { display: flex; align-items: center; gap: 1rem; padding-left: 0.25rem; }
 .brand > b { font-size: 2.4rem; font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
 .swatches { display: flex; gap: 0.4rem; margin-top: 0.4rem; }

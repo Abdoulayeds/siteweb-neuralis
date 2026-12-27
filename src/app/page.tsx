@@ -7,13 +7,8 @@ import { ProjectShowcase } from "@/components/project-showcase";
 import { ServiceFinder } from "@/components/service-finder";
 import { expertises } from "@/lib/expertises";
 import { sectors } from "@/lib/sectors";
+import { homeQuestions } from "@/lib/home-questions";
 
-const questions = [
-  { question: "Je ne sais pas quel outil choisir. Par où commencer ?", answer: "Commencez par votre objectif : être plus visible, mieux gérer une activité ou gagner du temps. Un premier échange permet de comprendre votre situation et d’identifier une prochaine étape utile, avant de choisir une technologie." },
-  { question: "Travaillez-vous avec les petites entreprises ?", answer: "Oui. Nous adaptons la première version aux priorités de votre activité. Un site bien structuré, un outil de suivi simple ou une formation ciblée peuvent constituer un bon point de départ." },
-  { question: "Comment sont définis le budget et le délai ?", answer: "Après le cadrage, la proposition précise les livrables, les étapes, le calendrier et le budget. Les contenus à produire, les intégrations et les validations nécessaires influencent le périmètre du projet." },
-  { question: "Que se passe-t-il après la livraison ?", answer: "La prise en main, la documentation et les accès sont préparés selon le projet. La maintenance, le support et les évolutions sont organisés selon les modalités de la proposition." },
-];
 /** Trois objectifs : chacun mène aux expertises de son groupe. */
 const goals = [
   { group: "creer", title: "Faire connaître mon activité", text: "Être trouvé, compris et contacté facilement.", image: "/images/services/sites-web.webp", alt: "Deux développeurs travaillent ensemble devant leurs écrans" },
@@ -23,7 +18,7 @@ const goals = [
 
 export default function Home() {
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeQuestions.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }).replace(/</g, "\\u003c") }} />
     <section className="studio-hero">
       <div className="studio-container">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
@@ -61,7 +56,7 @@ export default function Home() {
 
     <section id="questions" className="studio-section ribbon-section ribbon-title-side scroll-mt-20"><div className="studio-container sector-grid">
       <div><h2 className="studio-heading">Avant de commencer.</h2><Link href="/a-propos#methode" className="studio-link mt-6">Voir notre méthode de travail <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
-      <div className="grid content-start gap-3">{questions.map((item) => <details key={item.question} className="studio-faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
+      <div className="grid content-start gap-3">{homeQuestions.map((item) => <details key={item.question} className="studio-faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
     </div></section>
   </>;
 }

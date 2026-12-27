@@ -60,20 +60,20 @@ export const navMenus: NavMenu[] = [
             label: "Plateformes métiers",
             href: "/services/plateformes",
             links: [
-              { label: "ERP pour PME", href: "/services/plateformes#erp-pme" },
+              { label: "ERP pour PME", href: "/erp-pme-mali" },
               { label: "LMS pour écoles", href: "/services/plateformes#lms-ecoles" },
             ],
           },
           {
             label: "Data",
             href: "/services/data",
-            links: [{ label: "Tableaux de bord", href: "/services/data#tableaux-de-bord" }],
+            links: [{ label: "Tableaux de bord", href: "/dashboard-data-mali" }],
           },
           {
             label: "Intelligence artificielle",
             href: "/services/ia",
             links: [
-              { label: "Chatbots", href: "/services/ia#chatbots" },
+              { label: "Chatbots", href: "/chatbot-ia-mali" },
               { label: "Agents IA", href: "/services/ia#agents-ia" },
             ],
           },
@@ -165,6 +165,13 @@ export const navMenus: NavMenu[] = [
     ],
   },
 ];
+
+/** Page du menu principal sans panneau. */
+export type NavPage = { id: string; label: string; href: string };
+export const pricingPage: NavPage = { id: "tarifs", label: "Tarifs", href: "/tarifs" };
+
+/** Barre principale, dans l’ordre d’affichage. */
+export const navBar: (NavMenu | NavPage)[] = navMenus.flatMap((menu) => (menu.id === "a-propos" ? [pricingPage, menu] : [menu]));
 
 /** Every link of a menu, overview page included. */
 export function menuLinks(menu: NavMenu): string[] {

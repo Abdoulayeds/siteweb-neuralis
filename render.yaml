@@ -32,17 +32,8 @@ services:
         source: /communication-digitale-bamako
         destination: /services/communication
       - type: redirect
-        source: /erp-pme-mali
-        destination: /services/plateformes
-      - type: redirect
         source: /lms-erp-ecoles-mali
         destination: /services/plateformes
-      - type: redirect
-        source: /dashboard-data-mali
-        destination: /services/data
-      - type: redirect
-        source: /chatbot-ia-mali
-        destination: /services/ia
       - type: redirect
         source: /agent-ia-mali
         destination: /services/ia

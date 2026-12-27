@@ -13,6 +13,8 @@ type PageHeroProps = {
   secondaryLabel?: string;
   secondaryHref?: string;
   breadcrumbs?: ReactNode;
+  /** Contenu ajouté sous les boutons. */
+  children?: ReactNode;
 };
 
 const nodes = [
@@ -66,6 +68,7 @@ export function PageHero({
   secondaryLabel,
   secondaryHref,
   breadcrumbs,
+  children,
 }: PageHeroProps) {
   return (
     <section className="page-hero relative isolate overflow-hidden text-white">
@@ -88,6 +91,7 @@ export function PageHero({
               </ButtonLink>
             ) : null}
           </div> : null}
+          {children}
         </div>
       </div>
     </section>

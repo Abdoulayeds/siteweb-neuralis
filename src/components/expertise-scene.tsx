@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BellRing, Camera, Check, FileText, MessageCircle, Package, ReceiptText, ShieldCheck, Smartphone, UserRound, Users } from "lucide-react";
+import { BellRing, Camera, Check, FileText, MessageCircle, Package, ReceiptText, ShieldCheck, Smartphone, Target, UserRound, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import styles from "./expertise-scene.module.css";
 
@@ -12,7 +12,10 @@ function Note({ icon, title, children }: { icon?: ReactNode; title: string; chil
 
 const week = [["Lun.", 52], ["Mar.", 64], ["Mer.", 48], ["Jeu.", 71], ["Ven.", 88], ["Sam.", 100]] as const;
 
-/** Une scène par expertise. Exemples fictifs : ni client, ni résultat annoncé. */
+/** Ventes fictives par boutique, en millions de FCFA. */
+const shops = [["Hamdallaye", "4,2", 100], ["Badalabougou", "3,1", 74], ["Kalaban Coura", "2,3", 55]] as const;
+
+/** Une scène par expertise et par sujet. Exemples fictifs : ni client, ni résultat annoncé. */
 const scenes: Record<string, Scene> = {
   "sites-web": {
     bar: "votre-entreprise.ml",
@@ -68,6 +71,35 @@ const scenes: Record<string, Scene> = {
   consulting: {
     photo: "/images/services/consulting.webp",
     float: <div className={styles.roadmap}><strong>Votre feuille de route</strong><ol><li><Check />Diagnostic</li><li><Check />Priorités</li><li>Cahier des charges</li></ol></div>,
+  },
+  "erp-pme-mali": {
+    bar: "Facture client",
+    window: <div className={styles.invoice}>
+      <ul>
+        <li><div><b>Ciment 50 kg</b><small>20 sacs</small></div><span>120&nbsp;000</span></li>
+        <li><div><b>Fer à béton</b><small>15 barres</small></div><span>67&nbsp;500</span></li>
+        <li><div><b>Peinture 20 L</b><small>2 seaux</small></div><span>50&nbsp;000</span></li>
+      </ul>
+      <p>Total <b>237&nbsp;500 FCFA</b></p>
+    </div>,
+    float: <Note icon={<Package />} title="Stock mis à jour"><p>Ciment&nbsp;: 140 sacs restants</p></Note>,
+  },
+  "dashboard-data-mali": {
+    bar: "Ventes du mois",
+    window: <div className={styles.shops}>
+      <p><b>9,6 millions</b><small>de FCFA, trois boutiques</small></p>
+      <ol>{shops.map(([shop, value, width]) => <li key={shop}><span>{shop}<b>{value}&nbsp;M</b></span><i style={{ width: `${width}%` }} /></li>)}</ol>
+    </div>,
+    float: <Note icon={<Target />} title="Objectif du mois"><p>Atteint à 82&nbsp;%</p></Note>,
+  },
+  "chatbot-ia-mali": {
+    bar: "Assistant de l’école",
+    window: <div className={styles.chat}>
+      <p>Quels documents pour inscrire ma fille&nbsp;?</p>
+      <div><p>Trois pièces&nbsp;: l’acte de naissance, le dernier bulletin et deux photos d’identité.</p></div>
+      <ul className={styles.choices}><li>Voir les frais</li><li>Parler à une personne</li></ul>
+    </div>,
+    float: <Note icon={<UserRound />} title="Relais humain"><p>Le secrétariat prend la suite</p></Note>,
   },
 };
 

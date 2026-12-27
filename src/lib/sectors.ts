@@ -20,9 +20,9 @@ export const sectors: Sector[] = [
     title: "PME et équipes opérationnelles",
     text: "L’activité grandit plus vite que l’organisation. Commencez par le point qui fait perdre le plus de temps.",
     situations: [
-      { problem: "Vos chiffres sont dispersés dans plusieurs fichiers.", answer: "Clients, ventes et factures se retrouvent dans un même outil.", label: "ERP pour PME", href: "/services/plateformes#erp-pme" },
+      { problem: "Vos chiffres sont dispersés dans plusieurs fichiers.", answer: "Clients, ventes et factures se retrouvent dans un même outil.", label: "ERP pour PME", href: "/erp-pme-mali" },
       { problem: "Vos équipes recopient les mêmes informations.", answer: "Une application suit votre façon de travailler, étape par étape.", label: "Application web", href: "/services/applications#application-web" },
-      { problem: "Vous découvrez les résultats en fin de mois.", answer: "Vos indicateurs se lisent chaque matin, sur un seul écran.", label: "Tableaux de bord", href: "/services/data#tableaux-de-bord" },
+      { problem: "Vous découvrez les résultats en fin de mois.", answer: "Vos indicateurs se lisent chaque matin, sur un seul écran.", label: "Tableaux de bord", href: "/dashboard-data-mali" },
     ],
     demo: { project: "blocktask", text: "Confier une mission et suivre l’intervention" },
   },
@@ -79,7 +79,7 @@ export const sectors: Sector[] = [
     title: "Cabinets et institutions",
     text: "Vos publics attendent une réponse claire et un suivi. Vos équipes ont besoin de temps pour les dossiers qui comptent.",
     situations: [
-      { problem: "Votre accueil répond toujours aux mêmes questions.", answer: "Un assistant donne la réponse et passe la main si besoin.", label: "Chatbots", href: "/services/ia#chatbots" },
+      { problem: "Votre accueil répond toujours aux mêmes questions.", answer: "Un assistant donne la réponse et passe la main si besoin.", label: "Chatbots", href: "/chatbot-ia-mali" },
       { problem: "Trier et classer les demandes prend la journée.", answer: "La préparation est automatisée, la décision reste humaine.", label: "Agents IA", href: "/services/ia#agents-ia" },
       { problem: "Personne ne sait où en est un dossier.", answer: "Un portail affiche les pièces reçues et la prochaine étape.", label: "Applications et portails", href: "/services/applications" },
     ],
