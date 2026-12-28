@@ -16,7 +16,7 @@ test("the home hero renders the signature neural network instead of a static ima
 });
 
 test("the network has an input layer of needs, two hidden layers and an output layer of services", async () => {
-  const [source, catalog] = await Promise.all([read(COMPONENT), read("src/lib/service-catalog.ts")]);
+  const [source, catalog] = await Promise.all([read(COMPONENT), read("src/lib/expertises.ts")]);
 
   assert.match(source, /"use client"/);
   for (const need of ["Idée", "Données", "Processus"]) assert.match(source, new RegExp(`"${need}"`));

@@ -28,7 +28,7 @@ export default function MerciPage() {
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href="/">Retour à l’accueil</ButtonLink>
           <ButtonLink href="/services" variant="ghost">
-            Voir les services
+            Voir nos expertises
           </ButtonLink>
         </div>
       </div>

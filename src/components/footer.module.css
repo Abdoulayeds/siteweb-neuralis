@@ -238,22 +238,6 @@
   border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
 
-.summary {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  border-radius: 0.25rem;
-  color: #94a3b8;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.summary:hover {
-  color: #67e8f9;
-}
-
 .bottom {
   color: #94a3b8;
 }
@@ -285,8 +269,7 @@
 
 /* ---------- Focus: high-contrast ring on dark ---------- */
 
-.footer a:focus-visible,
-.footer summary:focus-visible {
+.footer a:focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 4px;
 }
@@ -315,4 +298,9 @@
   .navLink:hover::before {
     transform: none;
   }
+}
+
+/* La page Contact contient déjà le formulaire : l'appel « Parlons de votre projet » n'y est pas répété. */
+:global(body:has(#formulaire)) .ctaBand {
+  display: none;
 }

@@ -40,7 +40,8 @@ Ces commandes sont relancees automatiquement par la CI GitHub Actions (`.github/
 
 ## Ajouter ou modifier une page de referencement
 
-- Pages par besoin : `src/lib/seo-landing-pages*.ts` (un objet = une page, ajoutee au sitemap et au moteur "Que recherchez-vous ?", controlee par `tests/seo.test.mjs`).
+- Pages par besoin : `src/lib/expertises.ts` (un objet = une page `/services/<id>`, ses sections, son budget et ses questions). Le menu (`src/lib/navigation.ts`) et le moteur "Que recherchez-vous ?" (`src/lib/site-search.ts`) pointent vers ces sections ; `tests/seo.test.mjs` controle les liens.
+- Adresse supprimee : ajouter une redirection 301 dans `render.yaml`.
 - NEURALIS Campus : `src/lib/campus.ts` (textes, ecrans, questions).
 - Illustrations animees : apres modification d un `*-technical.svg`, lancer `node scripts/still-illustrations.mjs` pour regenerer les copies fixes utilisees par les cartes.
 - Pas d affirmation inverifiable ("n°1", "la meilleure") : le test la refuse.

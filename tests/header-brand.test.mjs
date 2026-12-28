@@ -38,9 +38,10 @@ test("header is a dark glass bar that keeps its accessible mobile menu", async (
   assert.match(header, /aria-expanded=\{open\}/);
   assert.match(header, /aria-controls=\{menuId\}/);
   assert.match(header, /event\.key === "Escape"/);
-  assert.match(header, /aria-current=\{isActive\(item\.href\) \? "page" : undefined\}/);
+  assert.match(header, /aria-expanded=\{openPanel === menu\.id\}/);
+  assert.match(header, /aria-expanded=\{openSection === menu\.id\}/);
   assert.match(header, /mobile-page-tabs/);
-  assert.match(header, /navItems/);
+  assert.match(header, /navMenus/);
   assert.match(header, /Navigation principale/);
   assert.match(header, /Navigation mobile/);
 });

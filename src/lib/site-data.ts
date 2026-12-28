@@ -27,12 +27,11 @@ import {
 
 export const navItems = [
   { label: "Accueil", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Expertises", href: "/services" },
+  { label: "Secteurs", href: "/solutions" },
   { label: "Campus", href: "/neuralis-campus" },
-  { label: "Offres", href: "/offres" },
-  { label: "Projets", href: "/projets" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Réalisations", href: "/projets" },
+  { label: "Tarifs", href: "/tarifs" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
 ];
@@ -515,17 +514,6 @@ export const values = [
     title: "Impact",
     description: "Notre objectif est de contribuer au developpement numerique des organisations africaines.",
   },
-];
-
-export const contactProjectTypes = [
-  "Site web",
-  "Application web/mobile",
-  "LMS / ERP / plateforme metier",
-  "Communication digitale",
-  "Data / dashboard",
-  "IA / automatisation",
-  "Formation",
-  "Autre",
 ];
 
 export const socialProof = [

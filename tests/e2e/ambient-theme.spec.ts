@@ -38,25 +38,23 @@ test("the neural canvas remains visible behind a dark, translucent homepage hero
   await expect(network.getByRole("link")).toHaveCount(6);
 });
 
-test("dark data sections keep their titles readable and service cards light", async ({ page }) => {
+test("dark sections keep their titles, texts and links readable", async ({ page }) => {
   await page.goto("/");
-  const section = page.locator("#expertises");
+  const section = page.locator("#secteurs");
 
   const appearance = await section.evaluate(element => ({
     background: getComputedStyle(element).backgroundImage,
     navyVeilOpacity: Number(getComputedStyle(element).backgroundImage.match(/rgba\(15, 23, 42, (0\.[0-9]+)\)/)?.[1]),
     title: getComputedStyle(element.querySelector("h2")!).color,
     copy: getComputedStyle(element.querySelector(".studio-copy")!).color,
-    card: getComputedStyle(element.querySelector("article.visual-service-card")!).backgroundImage,
-    cardTitle: getComputedStyle(element.querySelector("article.visual-service-card h3")!).color,
+    link: getComputedStyle(element.querySelector("li a")!).color,
   }));
 
   expect(appearance.background).toMatch(/rgba\(15, 23, 42, 0\.[0-9]+\)/);
   expect(appearance.navyVeilOpacity).toBeLessThanOrEqual(0.78);
   expect(appearance.title).toBe("rgb(255, 255, 255)");
   expect(appearance.copy).toBe("rgb(214, 232, 239)");
-  expect(appearance.card).toContain("gradient");
-  expect(appearance.cardTitle).toBe("rgb(15, 23, 42)");
+  expect(appearance.link).toBe("rgb(255, 255, 255)");
 });
 
 test("secondary page heroes preserve the same readable network treatment", async ({ page }) => {
@@ -74,11 +72,4 @@ test("secondary page heroes preserve the same readable network treatment", async
   expect(appearance.navyVeilOpacity).toBeLessThanOrEqual(0.78);
   expect(appearance.title).toBe("rgb(255, 255, 255)");
   expect(appearance.copy).toBe("rgb(214, 232, 239)");
-});
-
-test("the expertise link on dark landing sections has a light, legible color", async ({ page }) => {
-  await page.goto("/creation-site-web-bamako");
-  const link = page.locator(".studio-section-alt").getByRole("link", { name: "La fiche expertise complète" });
-  await expect(link).toBeVisible();
-  expect(await link.evaluate(element => getComputedStyle(element).color)).toBe("rgb(157, 234, 244)");
 });

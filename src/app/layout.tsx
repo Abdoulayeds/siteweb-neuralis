@@ -4,12 +4,12 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ContactRail } from "@/components/contact-rail";
 import { NeuralBackground } from "@/components/neural-background";
-import { CardSpotlight } from "@/components/card-spotlight";
+import { SiteAssistant } from "@/components/site-assistant";
 import { NavigationEffects } from "@/components/navigation-effects";
 import { businessInfo } from "@/lib/business-info";
 import { campus } from "@/lib/campus";
 import { SHARE_IMAGE } from "@/lib/page-metadata";
-import { seoLandingPages } from "@/lib/seo-landing-pages";
+import { expertises } from "@/lib/expertises";
 import "./globals.css";
 
 const figtree = localFont({ src: "./fonts/figtree.woff2", weight: "300 900", display: "swap", variable: "--font-figtree" });
@@ -134,13 +134,13 @@ const jsonLd = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services digitaux NEURALIS",
-    itemListElement: seoLandingPages.map((page) => ({
+    itemListElement: expertises.map((expertise) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        "@id": `${businessInfo.siteUrl}/${page.slug}#service`,
-        name: page.title,
-        url: `${businessInfo.siteUrl}/${page.slug}`,
+        "@id": `${businessInfo.siteUrl}/services/${expertise.id}#service`,
+        name: expertise.h1,
+        url: `${businessInfo.siteUrl}/services/${expertise.id}`,
       },
     })),
   },
@@ -173,9 +173,9 @@ export default function RootLayout({
         />
         <Header />
         <NavigationEffects />
-        <CardSpotlight />
         <main id="contenu">{children}</main>
         <ContactRail />
+        <SiteAssistant />
         <Footer />
       </body>
     </html>

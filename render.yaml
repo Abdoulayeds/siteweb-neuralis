@@ -5,3 +5,50 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: ./out
     pullRequestPreviewsEnabled: false
+    # Anciennes adresses fusionnées dans Réalisations et Expertises (301).
+    routes:
+      - type: redirect
+        source: /portfolio
+        destination: /projets
+      - type: redirect
+        source: /offres
+        destination: /services
+      - type: redirect
+        source: /agence-digitale-mali
+        destination: /services
+      - type: redirect
+        source: /creation-site-web-bamako
+        destination: /services/sites-web
+      - type: redirect
+        source: /site-e-commerce-mali
+        destination: /services/sites-web
+      - type: redirect
+        source: /developpement-application-mali
+        destination: /services/applications
+      - type: redirect
+        source: /application-mobile-mali
+        destination: /services/applications
+      - type: redirect
+        source: /communication-digitale-bamako
+        destination: /services/communication
+      - type: redirect
+        source: /lms-erp-ecoles-mali
+        destination: /services/plateformes
+      - type: redirect
+        source: /agent-ia-mali
+        destination: /services/ia
+      - type: redirect
+        source: /formation-developpement-web-mobile-bamako
+        destination: /services/formation
+      - type: redirect
+        source: /formation-intelligence-artificielle-bamako
+        destination: /services/formation
+      - type: redirect
+        source: /formation-data-bureautique-bamako
+        destination: /services/formation
+      - type: redirect
+        source: /conseil-audit-digital-mali
+        destination: /services/consulting
+      - type: redirect
+        source: /entreprise-informatique-mali
+        destination: /services/consulting

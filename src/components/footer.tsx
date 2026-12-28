@@ -1,23 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./logo";
 import { businessInfo } from "@/lib/business-info";
 import { navItems } from "@/lib/site-data";
-import { seoLandingPages } from "@/lib/seo-landing-pages";
+import { expertises } from "@/lib/expertises";
 import { SocialIcon } from "./social-icon";
 import { FooterNetwork } from "./footer-network";
 import styles from "./footer.module.css";
-
-const expertiseLinks = [
-  { id: "sites-web", label: "Sites web" },
-  { id: "applications", label: "Applications web et mobiles" },
-  { id: "plateformes", label: "Plateformes métiers" },
-  { id: "communication", label: "Communication digitale" },
-  { id: "data", label: "Data et tableaux de bord" },
-  { id: "ia", label: "IA et automatisation" },
-  { id: "formation", label: "Formation" },
-  { id: "consulting", label: "Conseil et audit" },
-];
 
 const navLink = `${styles.link} ${styles.navLink}`;
 
@@ -26,7 +15,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <FooterNetwork />
 
-      <div className="studio-container pt-16 lg:pt-24">
+      <div className={`${styles.ctaBand} studio-container pt-16 lg:pt-24`}>
         <section className={`${styles.cta} grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:p-12`} aria-labelledby="footer-cta-title">
           <div>
             <p className={styles.eyebrow}>Prochaine étape</p>
@@ -97,7 +86,7 @@ export function Footer() {
         <nav aria-label="Nos expertises">
           <h2 className={styles.heading}>Nos expertises</h2>
           <ul className="mt-4 grid">
-            {expertiseLinks.map((expertise) => (
+            {expertises.map((expertise) => (
               <li key={expertise.id}>
                 <Link href={`/services/${expertise.id}`} className={navLink}>{expertise.label}</Link>
               </li>
@@ -131,21 +120,12 @@ export function Footer() {
       </div>
 
       <div className="studio-container">
-        <details className={`${styles.rule} group py-3`}>
-          <summary className={`${styles.summary} list-none [&::-webkit-details-marker]:hidden`}>
-            Expertises au Mali
-            <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
-          </summary>
-          <nav className="mt-3 grid gap-x-6 pb-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Expertises locales">
-            {seoLandingPages.map((page) => (
-              <Link key={page.slug} href={`/${page.slug}`} className={navLink}>
-                {page.title.replace("Creation", "Création").replace("Developpement", "Développement").replace("ecoles", "écoles")}
-              </Link>
-            ))}
-          </nav>
-        </details>
         <div className={`${styles.rule} ${styles.bottom} flex flex-col gap-4 py-6 text-xs leading-6 sm:flex-row sm:items-center sm:justify-between`}>
           <p>© 2026 NEURALIS. Tous droits réservés.</p>
+          <nav aria-label="Informations légales" className="flex flex-wrap gap-x-6">
+            <Link href="/mentions-legales" className={styles.link}>Mentions légales</Link>
+            <Link href="/confidentialite" className={styles.link}>Confidentialité</Link>
+          </nav>
           <p>
             Photographies d’illustration · <span className={styles.tagline}>Le numérique, au service de vos ambitions.</span>
           </p>

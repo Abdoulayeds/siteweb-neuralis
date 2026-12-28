@@ -17,7 +17,7 @@ test("uses reusable official social brand marks in every navigation surface", as
   assert.match(icons, /<svg/);
   assert.doesNotMatch(contact, /Camera|Music2|BriefcaseBusiness/);
   assert.doesNotMatch(footer, /Camera|Music2|BriefcaseBusiness/);
-  assert.match(contact, /SocialIcon/);
+  assert.match(contact, /businessInfo\.whatsappUrl/);
   assert.match(footer, /SocialIcon/);
 });
 

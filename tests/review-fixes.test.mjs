@@ -5,10 +5,9 @@ import test from "node:test";
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("decorative animations pause while their section is off-screen", async () => {
-  const [pauser, pageHero, techVisual, styles] = await Promise.all([
+  const [pauser, pageHero, styles] = await Promise.all([
     read("src/components/pause-when-offscreen.tsx"),
     read("src/components/page-hero.tsx"),
-    read("src/components/tech-visual.tsx"),
     read("src/app/globals.css"),
   ]);
 
@@ -16,7 +15,6 @@ test("decorative animations pause while their section is off-screen", async () =
   assert.match(pauser, /data-paused/);
   assert.match(pauser, /disconnect\(\)/);
   assert.match(pageHero, /<PauseWhenOffscreen/);
-  assert.match(techVisual, /<PauseWhenOffscreen/);
   assert.match(styles, /\[data-paused="true"\][^{]*\{[^}]*animation-play-state:\s*paused/);
 });
 

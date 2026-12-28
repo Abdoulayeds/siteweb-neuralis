@@ -4,14 +4,17 @@ import styles from "./page-hero.module.css";
 import { PauseWhenOffscreen } from "./pause-when-offscreen";
 
 type PageHeroProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
-  primaryLabel?: string;
+  /** null : pas de bouton dans l’en-tête. */
+  primaryLabel?: string | null;
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
   breadcrumbs?: ReactNode;
+  /** Contenu ajouté sous les boutons. */
+  children?: ReactNode;
 };
 
 const nodes = [
@@ -65,6 +68,7 @@ export function PageHero({
   secondaryLabel,
   secondaryHref,
   breadcrumbs,
+  children,
 }: PageHeroProps) {
   return (
     <section className="page-hero relative isolate overflow-hidden text-white">
@@ -72,21 +76,22 @@ export function PageHero({
       <div className="studio-container">
         <div className="page-hero-top">{breadcrumbs ?? <p className="studio-kicker">{eyebrow}</p>}<span className="page-hero-index">NEURALIS / BAMAKO</span></div>
         <div className="page-hero-body">
-          {breadcrumbs ? <p className="studio-kicker mb-4">{eyebrow}</p> : null}
+          {breadcrumbs && eyebrow ? <p className="studio-kicker mb-4">{eyebrow}</p> : null}
           <h1 className="page-hero-title">
             {title}
           </h1>
           <p className="studio-copy mt-6 max-w-2xl">
             {description}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          {primaryLabel ? <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={primaryHref}>{primaryLabel}</ButtonLink>
             {secondaryLabel && secondaryHref ? (
               <ButtonLink href={secondaryHref} variant="ghost">
                 {secondaryLabel}
               </ButtonLink>
             ) : null}
-          </div>
+          </div> : null}
+          {children}
         </div>
       </div>
     </section>

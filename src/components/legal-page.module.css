@@ -1,0 +1,11 @@
+.page { max-width: 58rem; }
+.body { display: grid; gap: 2.5rem; margin-top: 3rem; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.7; }
+.body h2 { color: var(--neuralis-navy); font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.body p, .body ul, .body dl { margin-top: 0.75rem; }
+.body ul { display: grid; gap: 0.45rem; padding-left: 1.2rem; list-style: disc; }
+.body dl div { display: grid; gap: 0 1.5rem; padding-block: 0.65rem; border-bottom: 1px solid #dfe8ee; }
+.body dt { color: var(--neuralis-navy); font-weight: 650; }
+.body dd { margin: 0; overflow-wrap: anywhere; }
+.body a { color: var(--neuralis-cyan-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
+.date { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.95rem; }
+@media (min-width: 640px) { .body dl div { grid-template-columns: 16rem minmax(0, 1fr); } }
